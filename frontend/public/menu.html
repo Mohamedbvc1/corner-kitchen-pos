@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corner Kitchen - Menu</title>
+</head>
+<body>
+
+    <h1>Our Menu</h1>
+
+    <!-- The menu items will go inside this box -->
+    <div id="menuList">Loading...</div>
+
+    <script>
+        // Ask the server for the menu items
+        async function loadMenu() {
+
+            // Call our route
+            const response = await fetch("/api/menu");
+
+            // Turn the reply into a list
+            const items = await response.json();
+
+            // Find the box on the page
+            const menuList = document.getElementById("menuList");
+
+            // Empty the box first
+            menuList.innerHTML = "";
+
+            // Add each item to the box, one by one
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                menuList.innerHTML += "<p>" + item.name + " - $" + item.price + "</p>";
+            }
+        }
+
+        // Run it when the page opens
+        loadMenu();
+    </script>
+
+</body>
+</html>
