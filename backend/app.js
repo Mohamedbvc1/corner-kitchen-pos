@@ -70,6 +70,22 @@ app.use(express.urlencoded({ extended: true }));
 
 
 
+// Send all menu items that are switched on
+app.get("/api/menu", async function (req, res) {
+
+   
+    // Open the menuItems collection
+    const menuCollection = db.collection("menuItems");
+
+    // Find only the items that are on the menu
+    const items = await menuCollection.find({ onMenu: true }).toArray();
+
+    // Send them back as JSON
+    res.json(items);
+});
+
+
+
 // this is the relative URL:
 // app.use(express.static('../frontend/public'));
 
