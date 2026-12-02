@@ -16,9 +16,9 @@ import nodemailer from "nodemailer";
 import express from "express";
 import path from "path";
 import crypto from "crypto";
-
 import { ObjectId } from "mongodb";
 import { connectToDatabase, getDb } from "./db.js";
+import menuRoutes from "./routes/menuRoutes.js";
 
 
 
@@ -49,23 +49,9 @@ app.use(express.json());
 
 
 app.use(express.urlencoded({ extended: true }));
+app.use(menuRoutes);
 
 
-
-// Send all menu items that are switched on
-app.get("/api/menu", async function (req, res) {
-
-    const db = getDb();
-   
-    // Open the menuItems collection
-    const menuCollection = db.collection("menuItems");
-
-    // Find only the items that are on the menu
-    const items = await menuCollection.find({ onMenu: true }).toArray();
-
-    // Send them back as JSON
-    res.json(items);
-});
 
 
 
@@ -380,7 +366,7 @@ const salt = crypto.randomBytes(16).toString("hex"); // we used this to generate
 async function checkCredentials(req, res, next) {
 
     const db = getDb();
-    
+
     // 1. Take the username and password from the letter (req.body)
     const username = req.body.username;
     const password = req.body.password;
