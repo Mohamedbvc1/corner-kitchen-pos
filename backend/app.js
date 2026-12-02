@@ -56,6 +56,36 @@ app.use(orderRoutes);
 app.use(authRoutes);  //Plugs it in
 
 
+// Assignment 2: return my name only when instructor and password are correct
+app.post("/api/assignment2", (req, res) => {
+
+    // 1. Read the two values from the JSON body
+    const instructor = req.body.instructor;
+    const password = req.body.password;
+
+    // 2. Read the correct password from Render's environment
+    const correctPassword = process.env.ASSIGNMENT_PASSWORD;
+
+    // 3. Wrong or missing instructor? Reject, no name
+    if (instructor !== "Will") {
+        res.status(401);
+        res.send("Access denied");
+        return;
+    }
+
+    // 4. Wrong or missing password? Reject, no name
+    if (password !== correctPassword) {
+        res.status(401);
+        res.send("Access denied");
+        return;
+    }
+
+    // 5. Both correct: send only my full name as plain text
+    res.type("text/plain");
+    res.send("Mohamed Bouhadrah");
+});
+
+
 
 // this is the relative URL:
 // app.use(express.static('../frontend/public'));
@@ -64,6 +94,11 @@ app.use(authRoutes);  //Plugs it in
 // You could override/overwrite __dirname with import.meta.dirname, but let's use it directly:
 const publicFolderPath = path.join(import.meta.dirname, "../frontend/public");
 app.use(express.static(publicFolderPath));
+
+
+
+console.log("Assignment 2 route is loaded");
+
 
 // I need to launch the server (Make it listen for HTTP requests on the port I specified)
 app.listen(PORT, () => {
