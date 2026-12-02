@@ -22,7 +22,6 @@ import authRoutes from "./routes/authRoutes.js";
 
 
 
-
 // import jsonwebtoken from "jsonwebtoken"; // check import name -> We will use this next class.
 
 // The mail truck that delivers our emails through Gmail
@@ -43,7 +42,9 @@ connectToDatabase();
 
 
 const app = express();
-const PORT = 3000; // you can leave it like this for this exercise
+//const PORT = 3000; // you can leave it like this for this exercise
+
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
