@@ -16,7 +16,10 @@ import nodemailer from "nodemailer";
 import express from "express";
 import path from "path";
 import crypto from "crypto";
-import { MongoClient, ObjectId } from "mongodb";
+
+import { ObjectId } from "mongodb";
+import { connectToDatabase, getDb } from "./db.js";
+
 
 
 // import jsonwebtoken from "jsonwebtoken"; // check import name -> We will use this next class.
@@ -33,28 +36,6 @@ const transporter = nodemailer.createTransport({
 
 
 
-// Make the client, using the address in .env
-const client = new MongoClient(process.env.MONGODB_URI);
-
-// This will hold our database after we connect
-let db;
-
-// Connect once, when the server starts
-async function connectToDatabase() {
-  try {
-    // Try to connect to the cluster
-    await client.connect();
-
-    // Pick our database
-    db = client.db("cornerKitchen");
-
-    console.log("Connected to MongoDB");
-  } catch (error) {
-    console.log("MongoDB connection failed:", error);
-  }
-}
-
-// Run it
 connectToDatabase();
 
 
@@ -74,6 +55,7 @@ app.use(express.urlencoded({ extended: true }));
 // Send all menu items that are switched on
 app.get("/api/menu", async function (req, res) {
 
+    const db = getDb();
    
     // Open the menuItems collection
     const menuCollection = db.collection("menuItems");
@@ -91,6 +73,8 @@ app.get("/api/menu", async function (req, res) {
 
 // Save a new order
 app.post("/api/orders", async function (req, res) {
+
+    const db = getDb();
 
     // The cart: a list like [ { menuItemId: "...", quantity: 2 } ]
     const cartItems = req.body.items;
@@ -255,6 +239,7 @@ If it’s right, he calls next(), and the manager writes back “Welcome Will”
 app.post("/login", checkCredentials, (req, res) => {
     // The guard already put the checked user on the letter
     
+
     const username = req.user.username;
     const role = req.user.role;
 
@@ -309,6 +294,8 @@ app.get("/admin", (req, res) => {
 
 
 app.post("/register", async (req, res) => {
+
+    const db = getDb();
 
     // 1. Take the values from the form
     const username = req.body.username;
@@ -392,6 +379,8 @@ const salt = crypto.randomBytes(16).toString("hex"); // we used this to generate
 
 async function checkCredentials(req, res, next) {
 
+    const db = getDb();
+    
     // 1. Take the username and password from the letter (req.body)
     const username = req.body.username;
     const password = req.body.password;
