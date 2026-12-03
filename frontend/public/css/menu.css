@@ -113,3 +113,33 @@
     padding: 2px 8px;
     font-size: 11px;
 }
+
+/* ===== Cart bar ===== */
+.cart-bar {
+    display: none;                    /* hidden until something is added */
+    position: fixed;                  /* stays at the bottom of the screen */
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);      /* centre it */
+    width: calc(100% - 32px);
+    max-width: 388px;
+
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222222;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#cartTotal {
+    font-weight: bold;
+}
+
+/* Room at the bottom so the bar doesn't cover the last cards */
+main {
+    padding-bottom: 90px;
+}

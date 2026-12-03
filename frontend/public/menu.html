@@ -44,8 +44,18 @@
         <!-- ===== PART 3: ITEM CARDS ===== -->
         <div id="menuList" class="menu-grid">Loading...</div>    </main>
 
+    <!-- ===== PART 4: CART BAR (hidden until something is added) ===== -->
+    <button id="cartBar" class="cart-bar">
+        <span>🛒 View cart · <span id="cartCount"></span></span>
+        <span id="cartTotal"></span>
+    </button>
+
+    <!-- The cart code (shared by customer pages) -->
+    <script src="js/cartStore.js"></script>
+
     <!-- The code for this page -->
     <script src="js/menu.js"></script>
 
+   
 </body>
 </html>

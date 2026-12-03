@@ -19,6 +19,9 @@ async function loadMenu() {
 
     // Show the items
     showItems();
+
+        // Show the cart bar if the cart already has items
+    updateCartBar();
 }
 
 
@@ -190,11 +193,42 @@ function iconForCategory(category) {
 }
 
 
-// Add an item to the cart
-// (For now it only shows a message; part 4 builds the real cart)
+// Add an item to the cart, then update the bar
 function addToCart(item) {
-    console.log("Added: " + item.name);
+    addItemToCart(item);
+    updateCartBar();
 }
+
+
+// Show or hide the cart bar, with the count and total
+function updateCartBar() {
+    const count = getCartCount();
+    const cartBar = document.getElementById("cartBar");
+
+    // Empty cart: hide the bar
+    if (count === 0) {
+        cartBar.style.display = "none";
+        return;
+    }
+
+    // Show the bar
+    cartBar.style.display = "flex";
+
+    // "1 item" or "3 items"
+    let words = count + " items";
+    if (count === 1) {
+        words = "1 item";
+    }
+
+    document.getElementById("cartCount").textContent = words;
+    document.getElementById("cartTotal").textContent = "$" + getCartTotal().toFixed(2);
+}
+
+
+// Tapping the bar opens the cart page
+document.getElementById("cartBar").addEventListener("click", function () {
+    window.location.href = "cart.html";
+});
 
 
 // Run it when the page opens
