@@ -1,0 +1,103 @@
+/* ===== Whole page ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+
+    /* Keep it phone width, even on a big screen */
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== Header bar ===== */
+.top-bar {
+    display: flex;
+    justify-content: space-between;   /* logo left, buttons right */
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Logo and name sit side by side */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Small orange square with the burger */
+.logo {
+    width: 32px;
+    height: 32px;
+    background-color: #f26b1d;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* My order and person icon sit side by side */
+.top-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Orange outline button */
+.order-button {
+    background-color: #ffffff;
+    color: #f26b1d;
+    border: 1px solid #f26b1d;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.person-button {
+    font-size: 20px;
+    text-decoration: none;
+}
+
+/* Space around the menu */
+main {
+    padding: 16px;
+}
+
+/* ===== Category buttons ===== */
+/* Four buttons per row; more go onto the next row */
+.category-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 equal columns */
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+/* One button */
+.category-button {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 6px 4px;
+    font-size: 13px;
+    cursor: pointer;
+
+    /* A long name like "Cold drinks" can go onto two lines */
+    white-space: normal;
+}
+
+/* The button that is picked now */
+.category-button.selected {
+    background-color: #222222;
+    color: #ffffff;
+    border-color: #222222;
+}

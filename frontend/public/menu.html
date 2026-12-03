@@ -1,41 +1,49 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the page fit a phone screen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Corner Kitchen - Menu</title>
+
+    <!-- The look for all customer pages -->
+    <link rel="stylesheet" href="css/customer.css">
 </head>
 <body>
 
-    <h1>Our Menu</h1>
+    <!-- ===== PART 1: HEADER ===== -->
+    <header class="top-bar">
 
-    <!-- The menu items will go inside this box -->
-    <div id="menuList">Loading...</div>
+        <!-- Left side: logo and restaurant name -->
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <span class="brand-name">Corner Kitchen</span>
+        </div>
 
-    <script>
-        // Ask the server for the menu items
-        async function loadMenu() {
+        <!-- Right side: My order button and person icon -->
+        <div class="top-buttons">
+            <button id="myOrderButton" class="order-button">My order</button>
+            <a href="/" class="person-button" title="Sign out">👤</a>
+        </div>
 
-            // Call our route
-            const response = await fetch("/api/menu");
+    </header>
 
-            // Turn the reply into a list
-            const items = await response.json();
+    <!-- ===== PART 2: CATEGORY BUTTONS ===== -->
+    <!-- The buttons are made by menu.js from the menu items -->
+    <div id="categoryBar" class="category-bar"></div>
 
-            // Find the box on the page
-            const menuList = document.getElementById("menuList");
 
-            // Empty the box first
-            menuList.innerHTML = "";
 
-            // Add each item to the box, one by one
-            for (let i = 0; i < items.length; i++) {
-                const item = items[i];
-                menuList.innerHTML += "<p>" + item.name + " - $" + item.price + "</p>";
-            }
-        }
 
-        // Run it when the page opens
-        loadMenu();
-    </script>
+    <!-- ===== MENU ITEMS (we will turn these into cards in part 3) ===== -->
+    <main>
+        <div id="menuList">Loading...</div>
+    </main>
+
+    <!-- The code for this page -->
+    <script src="js/menu.js"></script>
 
 </body>
 </html>
