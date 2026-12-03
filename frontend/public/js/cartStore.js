@@ -1,3 +1,5 @@
+MAX_PER_ITEM = 20;
+
 // The cart is kept in the browser's storage,
 // so the cart and checkout pages can read it too.
 
@@ -29,7 +31,12 @@ function addItemToCart(item) {
     for (let i = 0; i < cart.length; i++) {
         if (cart[i].itemId === item._id) {
             // Yes: add one more
-            cart[i].quantity = cart[i].quantity + 1;
+
+            if (cart[i].quantity >= MAX_PER_ITEM) {
+                alert("For more than 20 of one item, please call the restaurant.");
+            } else {
+                cart[i].quantity = cart[i].quantity + 1;
+            }
             found = true;
         }
     }
@@ -72,4 +79,33 @@ function getCartTotal() {
     }
 
     return total;
+}
+
+
+// Change an item's quantity by +1 or -1
+// (if it reaches 0, the item is removed)
+function changeQuantity(itemId, change) {
+    const cart = getCart();
+    const newCart = [];
+
+    for (let i = 0; i < cart.length; i++) {
+        const line = cart[i];
+
+        if (line.itemId === itemId) {
+            line.quantity = line.quantity + change;
+
+            // Not more than 20
+            if (line.quantity > MAX_PER_ITEM) {
+                line.quantity = MAX_PER_ITEM;
+                alert("For more than 20 of one item, please call the restaurant.");
+            }
+        }
+
+        // Keep only lines that still have something
+        if (line.quantity > 0) {
+            newCart.push(line);
+        }
+    }
+
+    saveCart(newCart);
 }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - Your order</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+    <!-- Header (same as the menu page) -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <span class="brand-name">Corner Kitchen</span>
+        </div>
+        <div class="top-buttons">
+            <button id="myOrderButton" class="order-button">My order</button>
+            <a href="/" class="person-button" title="Sign out">👤</a>
+        </div>
+    </header>
+
+    <main>
+        <a href="menu.html" class="back-link">← Back to menu</a>
+        <h2 class="page-title">Your cart</h2>
+
+        <!-- Shown only when the cart is empty -->
+        <div id="emptyMessage" class="empty-message">
+            Your cart is empty. <a href="menu.html">See the menu</a>
+        </div>
+
+        <!-- One line per item (made by cart.js) -->
+        <div id="cartLines"></div>
+
+        <!-- Totals and checkout -->
+        <div id="cartSummary" class="summary">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal"></span>
+            </div>
+            <div class="summary-row">
+                <span>GST (5%)</span>
+                <span id="gst"></span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="total"></span>
+            </div>
+            <button id="checkoutButton" class="checkout-button">Go to checkout</button>
+        </div>
+    </main>
+
+    <script src="js/cartStore.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
