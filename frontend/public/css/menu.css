@@ -1,0 +1,115 @@
+/* ===== Category buttons ===== */
+/* Four buttons per row; more go onto the next row */
+.category-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 equal columns */
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+/* One button */
+.category-button {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    padding: 6px 4px;
+    font-size: 13px;
+    cursor: pointer;
+
+    /* A long name like "Cold drinks" can go onto two lines */
+    white-space: normal;
+}
+
+/* The button that is picked now */
+.category-button.selected {
+    background-color: #222222;
+    color: #ffffff;
+    border-color: #222222;
+}
+
+/* ===== Item cards ===== */
+/* Two cards per row */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* One card */
+.item-card {
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;      /* so the Sold out tag can sit on top */
+}
+
+/* The coloured picture tile */
+.item-picture {
+    height: 70px;
+    background-color: #fdeee4;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    overflow: hidden;
+}
+
+/* A real photo fills the tile */
+.item-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-name {
+    font-size: 14px;
+}
+
+/* Price on the left, Add on the right */
+.item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;        /* push to the bottom of the card */
+}
+
+.item-price {
+    font-weight: bold;
+}
+
+/* Orange Add button */
+.add-button {
+    background-color: #f26b1d;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== Sold out ===== */
+.item-card.sold-out {
+    opacity: 0.5;
+}
+
+.item-card.sold-out .add-button {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.sold-out-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+}

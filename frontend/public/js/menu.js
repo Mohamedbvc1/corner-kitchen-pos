@@ -39,7 +39,7 @@ function showCategoryButtons() {
         if (categories.length >= MAX_BUTTONS) {
             break;
         }
-        
+
         // Skip items with no category, and categories we already have
         if (category && !categories.includes(category)) {
             categories.push(category);
@@ -82,14 +82,118 @@ function showItems() {
     const menuList = document.getElementById("menuList");
     menuList.innerHTML = "";
 
-    // Add each matching item, one by one
+    // Add a card for each matching item, one by one
     for (let i = 0; i < allItems.length; i++) {
         const item = allItems[i];
 
         if (selectedCategory === "All" || item.category === selectedCategory) {
-            menuList.innerHTML += "<p>" + item.name + " - $" + item.price + "</p>";
+            const card = makeItemCard(item);
+            menuList.appendChild(card);
         }
     }
+}
+
+
+// Build one card for one item
+function makeItemCard(item) {
+
+    // The card box
+    const card = document.createElement("div");
+    card.className = "item-card";
+
+    // Grey it out if sold out
+    if (item.soldOut === true) {
+        card.classList.add("sold-out");
+    }
+
+    // The picture tile
+    const picture = document.createElement("div");
+    picture.className = "item-picture";
+
+    if (item.image) {
+        // A real photo
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.name;
+        picture.appendChild(img);
+    } else {
+        // An icon from the category
+        picture.textContent = iconForCategory(item.category);
+    }
+
+    card.appendChild(picture);
+
+    // The Sold out tag
+    if (item.soldOut === true) {
+        const tag = document.createElement("span");
+        tag.className = "sold-out-tag";
+        tag.textContent = "Sold out";
+        card.appendChild(tag);
+    }
+
+    // The name
+    const name = document.createElement("div");
+    name.className = "item-name";
+    name.textContent = item.name;
+    card.appendChild(name);
+
+    // The bottom row: price and Add
+    const bottom = document.createElement("div");
+    bottom.className = "item-bottom";
+
+    const price = document.createElement("span");
+    price.className = "item-price";
+    price.textContent = "$" + Number(item.price).toFixed(2);   // always 2 decimals
+    bottom.appendChild(price);
+
+    const addButton = document.createElement("button");
+    addButton.className = "add-button";
+    addButton.textContent = "Add";
+
+    if (item.soldOut === true) {
+        // Sold out: the button does nothing
+        addButton.disabled = true;
+    } else {
+        addButton.addEventListener("click", function () {
+            addToCart(item);
+        });
+    }
+
+    bottom.appendChild(addButton);
+    card.appendChild(bottom);
+
+    return card;
+}
+
+
+// Pick an icon for a category (used when there is no photo)
+function iconForCategory(category) {
+
+    if (category === "Burgers") {
+        return "🍔";
+    }
+    if (category === "Sides") {
+        return "🍟";
+    }
+    if (category === "Drinks") {
+        return "🥤";
+    }
+    if (category === "Pizza") {
+        return "🍕";
+    }
+    if (category === "Coffee") {
+        return "☕";
+    }
+
+    // Any other category
+    return "🍽️";
+}
+
+
+// Add an item to the cart
+// (For now it only shows a message; part 4 builds the real cart)
+function addToCart(item) {
+    console.log("Added: " + item.name);
 }
 
 

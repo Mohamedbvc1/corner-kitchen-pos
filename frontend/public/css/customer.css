@@ -72,32 +72,3 @@ main {
     padding: 16px;
 }
 
-/* ===== Category buttons ===== */
-/* Four buttons per row; more go onto the next row */
-.category-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);   /* 4 equal columns */
-    gap: 8px;
-    padding: 12px 16px;
-}
-
-/* One button */
-.category-button {
-    background-color: #ffffff;
-    color: #222222;
-    border: 1px solid #dddddd;
-    border-radius: 20px;
-    padding: 6px 4px;
-    font-size: 13px;
-    cursor: pointer;
-
-    /* A long name like "Cold drinks" can go onto two lines */
-    white-space: normal;
-}
-
-/* The button that is picked now */
-.category-button.selected {
-    background-color: #222222;
-    color: #ffffff;
-    border-color: #222222;
-}
