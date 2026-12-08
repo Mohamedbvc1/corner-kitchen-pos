@@ -160,4 +160,100 @@ router.get("/api/orders/:orderNumber", async function (req, res) {
     }
 });
 
+
+// Staff: get all open orders (not picked up, not cancelled), oldest first
+router.get("/api/staff/orders", async function (req, res) {
+
+    // Get the database from db.js
+    const db = getDb();
+
+    try {
+        const ordersCollection = db.collection("orders");
+
+        // Only orders that are still in progress
+        const filter = {
+            status: { $in: ["placed", "preparing", "ready"] }
+        };
+
+        // Oldest order first (smallest number first)
+        let search = ordersCollection.find(filter);
+        search = search.sort({ orderNumber: 1 });
+
+        const orders = await search.toArray();
+
+        res.json(orders);
+    }
+    catch (error) {
+        console.log("Get staff orders failed:", error);
+        res.status(500);
+        res.json({ message: "Something went wrong, please try again" });
+    }
+});
+
+
+// Staff: change an order's status (for example placed -> preparing)
+router.patch("/api/orders/:orderNumber/status", async function (req, res) {
+
+    // Get the database from db.js
+    const db = getDb();
+
+    const orderNumber = Number(req.params.orderNumber);
+    const newStatus = req.body.status;
+
+    if (isNaN(orderNumber)) {
+        res.status(400);
+        res.json({ message: "Order number is not valid" });
+        return;
+    }
+
+    try {
+        const ordersCollection = db.collection("orders");
+
+        const order = await ordersCollection.findOne({ orderNumber: orderNumber });
+
+        if (!order) {
+            res.status(404);
+            res.json({ message: "Order not found" });
+            return;
+        }
+
+        // The only moves allowed, one step at a time
+        let allowed = false;
+
+        if (order.status === "placed" && newStatus === "preparing") {
+            allowed = true;
+        }
+        if (order.status === "preparing" && newStatus === "ready") {
+            allowed = true;
+        }
+        if (order.status === "ready" && newStatus === "pickedup") {
+            allowed = true;
+        }
+
+        // Cancel only before the kitchen starts
+        if (order.status === "placed" && newStatus === "cancelled") {
+            allowed = true;
+        }
+
+        if (allowed === false) {
+            res.status(400);
+            res.json({ message: "Can't change order from " + order.status + " to " + newStatus });
+            return;
+        }
+
+        // Save the new status and when it changed
+        await ordersCollection.updateOne(
+            { orderNumber: orderNumber },
+            { $set: { status: newStatus, updatedAt: new Date() } }
+        );
+
+        res.json({ message: "Status changed", orderNumber: orderNumber, status: newStatus });
+    }
+    catch (error) {
+        console.log("Change status failed:", error);
+        res.status(500);
+        res.json({ message: "Something went wrong, please try again" });
+    }
+});
+
 export default router;
