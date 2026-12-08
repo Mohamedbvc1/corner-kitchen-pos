@@ -1,61 +1,119 @@
-// Read the order number from the address, like status.html?order=1007
+// Read the order number from the address, like status.html?order=1008
 const params = new URLSearchParams(window.location.search);
 const orderNumber = params.get("order");
 
+// The four steps, in order (the staff screen will use these same words)
+const STEPS = ["placed", "preparing", "ready", "pickedup"];
 
-// Words shown for each status
-function getStatusWord(status) {
+
+// Pill text and colour for each status
+function showPill(status) {
+    const pill = document.getElementById("statusPill");
+
     if (status === "placed") {
-        return "Order received";
+        pill.textContent = "Order received";
+        pill.className = "status-pill orange";
     }
     if (status === "preparing") {
-        return "We're preparing your order";
+        pill.textContent = "Preparing";
+        pill.className = "status-pill orange";
     }
     if (status === "ready") {
-        return "Ready for pickup!";
+        pill.textContent = "Ready for pickup";
+        pill.className = "status-pill green";
+    }
+    if (status === "pickedup") {
+        pill.textContent = "Picked up";
+        pill.className = "status-pill green";
     }
     if (status === "cancelled") {
-        return "Order cancelled";
+        pill.textContent = "Cancelled";
+        pill.className = "status-pill grey";
     }
-    return status;
 }
 
 
-// Light up the steps up to the current status
+// Steps before the current one get a tick,
+// the current one gets an orange ring, the rest stay grey
 function showSteps(status) {
-    const stepPlaced = document.getElementById("stepPlaced");
-    const stepPreparing = document.getElementById("stepPreparing");
-    const stepReady = document.getElementById("stepReady");
+    const stepsBox = document.getElementById("steps");
 
-    // Start with all steps off
-    stepPlaced.className = "step";
-    stepPreparing.className = "step";
-    stepReady.className = "step";
-
-    if (status === "placed") {
-        stepPlaced.className = "step done";
+    // A cancelled order has no steps
+    if (status === "cancelled") {
+        stepsBox.style.display = "none";
+        return;
     }
 
-    if (status === "preparing") {
-        stepPlaced.className = "step done";
-        stepPreparing.className = "step done";
+    stepsBox.style.display = "flex";
+
+    const current = STEPS.indexOf(status);
+
+    for (let i = 0; i < STEPS.length; i++) {
+        const step = document.getElementById("step" + i);
+        const dot = step.querySelector(".dot");
+
+        // Placed (step 0) is always done once the order exists
+        if (i < current || i === 0 || status === "pickedup") {
+            step.className = "step done";
+            dot.textContent = "✓";
+        } else if (i === current) {
+            step.className = "step current";
+            dot.textContent = "";
+        } else {
+            step.className = "step";
+            dot.textContent = "";
+        }
+    }
+}
+
+
+// The small line under the pill
+function showInfoLine(order) {
+    const infoLine = document.getElementById("infoLine");
+
+    if (order.status === "ready") {
+        infoLine.textContent = "Come to the counter and give your order number.";
+        return;
     }
 
-    if (status === "ready") {
-        stepPlaced.className = "step done";
-        stepPreparing.className = "step done";
-        stepReady.className = "step done";
+    if (order.status === "pickedup") {
+        infoLine.textContent = "Enjoy your meal!";
+        return;
     }
+
+    if (order.status === "cancelled") {
+        infoLine.textContent = "This order was refunded to your card.";
+        return;
+    }
+
+    // Placed or preparing: show the time and amount paid
+    const placedTime = new Date(order.createdAt).toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+    });
+
+    infoLine.textContent = "Placed at " + placedTime +
+        " · paid $" + Number(order.total).toFixed(2);
 }
 
 
 // Show the whole order on the page
 function showOrder(order) {
-    document.getElementById("orderTitle").textContent = "Order #" + order.orderNumber;
-    document.getElementById("statusText").textContent = getStatusWord(order.status);
+    document.getElementById("orderTitle").textContent = "#" + order.orderNumber;
     document.getElementById("orderType").textContent = order.orderType;
 
+    showPill(order.status);
     showSteps(order.status);
+    showInfoLine(order);
+
+    // The email note only makes sense before the order is ready
+    const emailNote = document.getElementById("emailNote");
+
+    if (order.status === "placed" || order.status === "preparing") {
+        emailNote.style.display = "block";
+    } else {
+        emailNote.style.display = "none";
+    }
 
     // One line for each item
     const orderLines = document.getElementById("orderLines");
@@ -64,22 +122,21 @@ function showOrder(order) {
     for (let i = 0; i < order.items.length; i++) {
         const item = order.items[i];
 
-        const lineBox = document.createElement("div");
-        lineBox.className = "cart-line";
+        const row = document.createElement("div");
+        row.className = "item-row";
 
-        const name = document.createElement("div");
-        name.className = "line-name";
+        const name = document.createElement("span");
         name.textContent = item.quantity + " × " + item.name;
-        lineBox.appendChild(name);
+        row.appendChild(name);
 
-        const lineTotal = document.createElement("div");
-        lineTotal.className = "line-total";
-        lineTotal.textContent = "$" + Number(item.lineTotal).toFixed(2);
-        lineBox.appendChild(lineTotal);
+        const price = document.createElement("span");
+        price.textContent = "$" + Number(item.lineTotal).toFixed(2);
+        row.appendChild(price);
 
-        orderLines.appendChild(lineBox);
+        orderLines.appendChild(row);
     }
 
+    // Subtotal, GST and total
     document.getElementById("subtotal").textContent = "$" + Number(order.subtotal).toFixed(2);
     document.getElementById("gst").textContent = "$" + Number(order.gst).toFixed(2);
     document.getElementById("total").textContent = "$" + Number(order.total).toFixed(2);
@@ -124,5 +181,5 @@ async function loadOrder() {
 // Run it when the page opens
 loadOrder();
 
-// Check again every 10 seconds, so the customer sees "Ready" by itself
-setInterval(loadOrder, 10000);
+// Check again every 5 seconds
+setInterval(loadOrder, 5000);

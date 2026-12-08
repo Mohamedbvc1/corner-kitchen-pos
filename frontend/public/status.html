@@ -25,48 +25,67 @@
     <main>
         <a href="menu.html" class="back-link">← Back to menu</a>
 
-        <h2 id="orderTitle" class="page-title">Your order</h2>
-
         <!-- Error message (hidden until needed) -->
         <div id="errorMessage" class="error-message"></div>
 
         <div id="orderBox">
-            <!-- Big status word -->
-            <div id="statusText" class="status-text"></div>
 
-            <!-- Steps: Placed, Preparing, Ready -->
-            <div class="steps">
-                <div id="stepPlaced" class="step">Placed</div>
-                <div id="stepPreparing" class="step">Preparing</div>
-                <div id="stepReady" class="step">Ready</div>
+            <!-- Order number and status -->
+            <div class="order-label">Order</div>
+            <div id="orderTitle" class="order-number"></div>
+
+            <div class="pill-row">
+                <span id="statusPill" class="status-pill"></span>
             </div>
 
-            <p id="orderType" class="order-type-line"></p>
+            <p id="infoLine" class="info-line"></p>
 
-            <!-- Items (made by status.js) -->
-            <div id="orderLines"></div>
+            <!-- Steps: Placed, Preparing, Ready, Picked up -->
+            <div id="steps" class="steps">
+                <div id="step0" class="step">
+                    <span class="dot"></span>
+                    <span class="step-name">Placed</span>
+                </div>
+                <div id="step1" class="step">
+                    <span class="dot"></span>
+                    <span class="step-name">Preparing</span>
+                </div>
+                <div id="step2" class="step">
+                    <span class="dot"></span>
+                    <span class="step-name">Ready</span>
+                </div>
+                <div id="step3" class="step">
+                    <span class="dot"></span>
+                    <span class="step-name">Picked up</span>
+                </div>
+            </div>
 
-            <!-- Totals -->
-            <div class="summary">
-                <div class="summary-row">
+            <!-- Items box (lines made by status.js) -->
+            <div class="items-box">
+                <div id="orderType" class="order-type-line"></div>
+                <div id="orderLines"></div>
+
+                <div class="item-row first-total">
                     <span>Subtotal</span>
                     <span id="subtotal"></span>
                 </div>
-                <div class="summary-row">
+                <div class="item-row">
                     <span>GST (5%)</span>
                     <span id="gst"></span>
                 </div>
-                <div class="summary-row total-row">
+                <div class="item-row total-line">
                     <span>Total</span>
                     <span id="total"></span>
                 </div>
             </div>
 
-           <div class="cancel-note">
-            <div class="cancel-title">Need to change or cancel?</div>
-            <div>Please call the restaurant. We can help if we haven't started your order yet.</div>
-            <div>A cancelled order is refunded to your card.</div>
-        </div>
+            <div id="emailNote" class="email-note">
+                We'll email you as soon as your order is ready for pickup.
+            </div>
+
+            <p class="cancel-note">
+                Need to change or cancel? Call us before we start your order.
+            </p>
         </div>
     </main>
 
