@@ -106,6 +106,8 @@ router.post("/api/orders", async function (req, res) {
             subtotal: subtotal,
             gst: gst,
             total: total,
+            paymentId: req.body.paymentId,
+            cardLast4: req.body.cardLast4,
             status: "placed",
             createdAt: new Date()
         };
@@ -118,6 +120,41 @@ router.post("/api/orders", async function (req, res) {
     }
     catch (error) {
         console.log("Order failed:", error);
+        res.status(500);
+        res.json({ message: "Something went wrong, please try again" });
+    }
+});
+
+// Get one order by its number (for the order status page)
+router.get("/api/orders/:orderNumber", async function (req, res) {
+
+    // Get the database from db.js
+    const db = getDb();
+
+    // The number comes from the address, as text, so make it a number
+    const orderNumber = Number(req.params.orderNumber);
+
+    if (isNaN(orderNumber)) {
+        res.status(400);
+        res.json({ message: "Order number is not valid" });
+        return;
+    }
+
+    try {
+        const ordersCollection = db.collection("orders");
+
+        const order = await ordersCollection.findOne({ orderNumber: orderNumber });
+
+        if (!order) {
+            res.status(404);
+            res.json({ message: "Order not found" });
+            return;
+        }
+
+        res.json(order);
+    }
+    catch (error) {
+        console.log("Get order failed:", error);
         res.status(500);
         res.json({ message: "Something went wrong, please try again" });
     }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - Pay by card</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+    <!-- Header (same as the menu page) -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <span class="brand-name">Corner Kitchen</span>
+        </div>
+        <div class="top-buttons">
+            <button id="myOrderButton" class="order-button">My order</button>
+            <a href="/" class="person-button" title="Sign out">👤</a>
+        </div>
+    </header>
+
+    <main>
+        <a href="checkout.html" class="back-link">← Back to checkout</a>
+        <h2 class="page-title">Pay by card</h2>
+
+        <p class="amount-line">Amount to pay: <strong id="amount"></strong></p>
+
+        <label class="field-label" for="cardName">Name on card</label>
+        <input id="cardName" class="field" type="text" value="Test Customer">
+
+        <label class="field-label" for="cardNumber">Card number</label>
+        <input id="cardNumber" class="field" type="text" value="4242 4242 4242 4242">
+
+        <div class="field-row">
+            <div>
+                <label class="field-label" for="cardExpiry">Expiry (MM/YY)</label>
+                <input id="cardExpiry" class="field" type="text" value="12/30">
+            </div>
+            <div>
+                <label class="field-label" for="cardCvv">Security code (CVV)</label>
+                <input id="cardCvv" class="field" type="text" value="123">
+            </div>
+        </div>
+
+        <p class="test-note">Test card data. No real money is charged.</p>
+
+        <!-- Error message (hidden until needed) -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <button id="payNowButton" class="checkout-button">Pay now</button>
+    </main>
+
+    <script src="js/myOrder.js"></script>
+
+    <script src="js/cartStore.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/card.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+.status-text {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px;
+    margin: 10px 0 16px 0;
+    background-color: #fdeee3;
+    border-radius: 8px;
+}
+
+.steps {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    color: #999;
+}
+
+.step.done {
+    background-color: #f26b1d;
+    border-color: #f26b1d;
+    color: white;
+    font-weight: bold;
+}
+
+.order-type-line {
+    font-weight: bold;
+}
+
+.cancel-note {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    text-align: center;
+    padding: 12px;
+    margin: 12px 0 40px 0;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.cancel-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.error-message {
+    display: none;
+    color: #c0392b;
+    margin: 12px 0;
+}

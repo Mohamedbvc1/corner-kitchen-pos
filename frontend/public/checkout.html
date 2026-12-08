@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - Checkout</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+    <!-- Header (same as the menu page) -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <span class="brand-name">Corner Kitchen</span>
+        </div>
+        <div class="top-buttons">
+            <button id="myOrderButton" class="order-button">My order</button>
+            <a href="/" class="person-button" title="Sign out">👤</a>
+        </div>
+    </header>
+
+    <main>
+        <a href="cart.html" class="back-link">← Back to cart</a>
+        <h2 class="page-title">Checkout</h2>
+
+        <!-- Eat here or Take out -->
+        <h3 class="section-title">How will you have it?</h3>
+
+        <label class="order-type">
+            <input type="radio" name="orderType" value="Eat here" checked>
+            Eat here
+        </label>
+
+        <label class="order-type">
+            <input type="radio" name="orderType" value="Take out">
+            Take out
+        </label>
+
+        <!-- Order summary (made by checkout.js) -->
+        <h3 class="section-title">Your order</h3>
+        <div id="checkoutLines"></div>
+
+        <!-- Totals -->
+        <div class="summary">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal"></span>
+            </div>
+            <div class="summary-row">
+                <span>GST (5%)</span>
+                <span id="gst"></span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="total"></span>
+            </div>
+        </div>
+
+        <!-- Error message (hidden until needed) -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <button id="payButton" class="checkout-button">Pay by card</button>
+    </main>
+
+    <script src="js/myOrder.js"></script>
+
+    <script src="js/cartStore.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

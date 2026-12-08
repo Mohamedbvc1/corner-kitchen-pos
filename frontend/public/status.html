@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - Order status</title>
+    <link rel="stylesheet" href="css/customer.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/status.css">
+</head>
+<body>
+
+    <!-- Header (same as the menu page) -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <span class="brand-name">Corner Kitchen</span>
+        </div>
+        <div class="top-buttons">
+            <button id="myOrderButton" class="order-button">My order</button>
+            <a href="/" class="person-button" title="Sign out">👤</a>
+        </div>
+    </header>
+
+    <main>
+        <a href="menu.html" class="back-link">← Back to menu</a>
+
+        <h2 id="orderTitle" class="page-title">Your order</h2>
+
+        <!-- Error message (hidden until needed) -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="orderBox">
+            <!-- Big status word -->
+            <div id="statusText" class="status-text"></div>
+
+            <!-- Steps: Placed, Preparing, Ready -->
+            <div class="steps">
+                <div id="stepPlaced" class="step">Placed</div>
+                <div id="stepPreparing" class="step">Preparing</div>
+                <div id="stepReady" class="step">Ready</div>
+            </div>
+
+            <p id="orderType" class="order-type-line"></p>
+
+            <!-- Items (made by status.js) -->
+            <div id="orderLines"></div>
+
+            <!-- Totals -->
+            <div class="summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal"></span>
+                </div>
+                <div class="summary-row">
+                    <span>GST (5%)</span>
+                    <span id="gst"></span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="total"></span>
+                </div>
+            </div>
+
+           <div class="cancel-note">
+            <div class="cancel-title">Need to change or cancel?</div>
+            <div>Please call the restaurant. We can help if we haven't started your order yet.</div>
+            <div>A cancelled order is refunded to your card.</div>
+        </div>
+        </div>
+    </main>
+
+    <script src="js/myOrder.js"></script>
+    <script src="js/status.js"></script>
+</body>
+</html>

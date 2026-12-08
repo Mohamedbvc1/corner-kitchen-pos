@@ -1,0 +1,62 @@
+.section-title {
+    font-size: 16px;
+    margin: 18px 0 8px 0;
+}
+
+.order-type {
+    display: block;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.error-message {
+    display: none;
+    color: #c0392b;
+    margin: 12px 0;
+}
+
+/* Keep the pay button away from the bottom edge */
+#payButton {
+    margin-bottom: 40px;
+}
+
+
+.field-label {
+    display: block;
+    font-size: 14px;
+    margin: 28px 0 6px 0;
+}
+
+.field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.test-note {
+    font-size: 13px;
+    color: #777;
+}
+
+#payNowButton {
+    margin-bottom: 40px;
+}
+
+.amount-line {
+    text-align: left;
+    font-size: 20px;
+    padding: 12px;
+    background-color: #fdeee3;
+    border-radius: 8px;
+}
