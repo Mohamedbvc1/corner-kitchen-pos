@@ -115,6 +115,17 @@ function showOrder(order) {
         emailNote.style.display = "none";
     }
 
+    
+    // The cancel line only makes sense before the kitchen starts
+    const cancelNote = document.getElementById("cancelNote");
+
+    if (order.status === "placed") {
+        cancelNote.style.display = "block";
+    } else {
+        cancelNote.style.display = "none";
+    }
+
+
     // One line for each item
     const orderLines = document.getElementById("orderLines");
     orderLines.innerHTML = "";
@@ -183,3 +194,11 @@ loadOrder();
 
 // Check again every 5 seconds
 setInterval(loadOrder, 5000);
+
+// Find the Refresh button on the page
+const refreshBtn = document.getElementById("refreshBtn");
+
+// When it is clicked, reload the page
+refreshBtn.addEventListener("click", function () {
+    location.reload();
+});
