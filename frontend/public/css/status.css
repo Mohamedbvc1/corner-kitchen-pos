@@ -151,3 +151,16 @@
     color: #c0392b;
     margin: 12px 0;
 }
+
+/* Orange outline button, centered, with space below */
+.refresh-btn {
+    display: block;
+    margin: 8px auto 16px auto;
+    border: 1px solid #ccc;
+    color: #555;
+    background: #f2f2f2;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}

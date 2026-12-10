@@ -40,6 +40,7 @@
 
             <p id="infoLine" class="info-line"></p>
 
+           
             <!-- Steps: Placed, Preparing, Ready, Picked up -->
             <div id="steps" class="steps">
                 <div id="step0" class="step">
@@ -83,11 +84,17 @@
                 We'll email you as soon as your order is ready for pickup.
             </div>
 
-            <p class="cancel-note">
+            <p id="cancelNote" class="cancel-note">
                 Need to change or cancel? Call us before we start your order.
             </p>
         </div>
+    
+         <!-- Button to check the latest status -->
+            <button id="refreshBtn" class="refresh-btn">Refresh status</button>
+
+    
     </main>
+
 
     <script src="js/myOrder.js"></script>
     <script src="js/status.js"></script>
