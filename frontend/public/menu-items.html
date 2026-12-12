@@ -8,23 +8,48 @@
 </head>
 <body>
 
-    <!-- Top bar -->
-    <header class="staff-bar">
-        <div class="staff-brand">
-            <span class="menu-icon">☰</span>
+    <div class="staff-layout">
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
             <span class="staff-logo">🍔</span>
             <span class="staff-name">Corner Kitchen</span>
         </div>
-        <h1 class="Menu Items">Menu Items</h1>
-        <div id="clock" class="clock"></div>
-    </header>
+
+        <a href="staff-orders.html" class="side-link">Orders board</a>
+        <a href="menu-items.html" class="side-link active">Menu items</a>
+        <a href="inventory.html" class="side-link">Inventory</a>
+        <a href="sales-report.html" class="side-link">Sales report</a>
+        <a href="staff.html" class="side-link">Staff</a>
+    </nav>
 
     <!-- Error message (hidden until needed) -->
     <div id="errorMessage" class="error-message"></div>
 
     <!-- Three columns -->
     <main class="items-page">
-        <h2>Add a new item</h2>
+        
+        <h1 class="page-title">Menu items</h1>
+        <p class="page-subtitle">Hide an item to take it off the customer menu.</p>
+               
+        <div class="items-area">
+        <table id="itemsTable">
+
+        <thead>
+            <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Show</th>
+            <th>Modify</th>
+            </tr>
+        </thead>
+        <tbody id="itemsBody">
+        </tbody>
+        </table>
+        <div class="add-card">
+            <h2>Add a new item</h2>
 
         <div class="add-item">
             <input id="newName" type="text" placeholder="Name">
@@ -40,21 +65,11 @@
         </div>
 
         <p id="addMessage"></p>
-        <table id="itemsTable">
-        <thead>
-            <tr>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Show on menu</th>
-            <th>Modify</th>
-            </tr>
-        </thead>
-        <tbody id="itemsBody">
-        </tbody>
-        </table>
+        </div>
+    </div>
 
     </main>
+</div>
 
   <script src="js/menu-items.js"></script>
 </body>
