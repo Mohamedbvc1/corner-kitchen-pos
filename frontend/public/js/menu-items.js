@@ -35,6 +35,18 @@ async function loadItems() {
     row.appendChild(cell);
 
 
+        // Edit button
+    const editCell = document.createElement("td");
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click", function () {
+      editItem(item);
+    });
+
+    editCell.appendChild(editButton);
+    row.appendChild(editCell);
+
     body.appendChild(row);
   }
 }
@@ -89,4 +101,36 @@ async function addItem() {
     document.getElementById("newPrice").value = "";
     loadItems();
   }
+}
+
+// Edit an item: ask for new values, then save
+async function editItem(item) {
+  const name = prompt("Name:", item.name);
+  if (name === null) {
+    return;
+  }
+
+  const category = prompt("Category:", item.category);
+  if (category === null) {
+    return;
+  }
+
+  const price = prompt("Price:", item.price);
+  if (price === null) {
+    return;
+  }
+
+  await fetch("/api/menu/" + item._id, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: name,
+      category: category,
+      price: price
+    })
+  });
+
+  loadItems();
 }
