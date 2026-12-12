@@ -155,3 +155,24 @@ body {
     color: #c0392b;
     padding: 10px 24px;
 }
+
+/* ---------- Menu items page ---------- */
+
+/* Space around the page content */
+.items-page {
+    padding: 20px;
+}
+
+/* Table fills the width */
+#itemsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Every cell gets room and a light line under it */
+#itemsTable th,
+#itemsTable td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid #ddd;
+}

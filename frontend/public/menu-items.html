@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - menu items</title>
+    <link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+
+    <!-- Top bar -->
+    <header class="staff-bar">
+        <div class="staff-brand">
+            <span class="menu-icon">☰</span>
+            <span class="staff-logo">🍔</span>
+            <span class="staff-name">Corner Kitchen</span>
+        </div>
+        <h1 class="Menu Items">Menu Items</h1>
+        <div id="clock" class="clock"></div>
+    </header>
+
+    <!-- Error message (hidden until needed) -->
+    <div id="errorMessage" class="error-message"></div>
+
+    <!-- Three columns -->
+    <main class="itmes-page">
+       <h1>Menu items</h1>
+
+        <table id="itemsTable">
+        <thead>
+            <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Show on menu</th>
+            </tr>
+        </thead>
+        <tbody id="itemsBody">
+        </tbody>
+        </table>
+
+    </main>
+
+  <script src="js/menu-items.js"></script>
+</body>
+</html>
