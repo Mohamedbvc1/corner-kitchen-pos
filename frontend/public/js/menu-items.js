@@ -56,3 +56,37 @@ async function toggleItem(item) {
   // Reload the table so it shows the change
   loadItems();
 }
+
+// Add button: send the new item to the server
+document.getElementById("addButton").addEventListener("click", addItem);
+
+async function addItem() {
+  const name = document.getElementById("newName").value;
+  const category = document.getElementById("newCategory").value;
+  const price = document.getElementById("newPrice").value;
+
+  const response = await fetch("/api/menu", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: name,
+      category: category,
+      price: price
+    })
+  });
+
+  const data = await response.json();
+
+  // Show the server's message
+  document.getElementById("addMessage").textContent = data.message;
+
+  // If it worked, clear the boxes and reload the table
+  if (response.ok) {
+    document.getElementById("newName").value = "";
+    document.getElementById("newCategory").value = "";
+    document.getElementById("newPrice").value = "";
+    loadItems();
+  }
+}

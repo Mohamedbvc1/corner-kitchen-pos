@@ -25,7 +25,16 @@
     <!-- Three columns -->
     <main class="itmes-page">
        <h1>Menu items</h1>
+        <h2>Add a new item</h2>
 
+        <div class="add-item">
+            <input id="newName" type="text" placeholder="Name">
+            <input id="newCategory" type="text" placeholder="Category">
+            <input id="newPrice" type="number" step="0.01" placeholder="Price">
+            <button id="addButton">Add</button>
+        </div>
+
+        <p id="addMessage"></p>
         <table id="itemsTable">
         <thead>
             <tr>
