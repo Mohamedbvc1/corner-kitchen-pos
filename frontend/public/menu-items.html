@@ -28,7 +28,13 @@
 
         <div class="add-item">
             <input id="newName" type="text" placeholder="Name">
-            <input id="newCategory" type="text" placeholder="Category">
+           <input id="newCategory" type="text" placeholder="Category" list="categoryList">
+            <datalist id="categoryList">
+            <option value="Burgers">
+            <option value="Sides">
+            <option value="Drinks">
+            <option value="Specials">
+            </datalist>
             <input id="newPrice" type="number" step="0.25" placeholder="Price">
             <button id="addButton">Add</button>
         </div>
