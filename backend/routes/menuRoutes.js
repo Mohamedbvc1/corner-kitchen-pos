@@ -89,13 +89,26 @@ router.put("/api/menu/:id", async function (req, res) {
         const id = req.params.id;
 
         // 2. The new values the manager sent
-        const changes = {
-            name: req.body.name,
-            category: req.body.category,
-            price: Number(req.body.price),
-            onMenu: req.body.onMenu
-        };
+               // 2. Start with an empty list of changes
+        const changes = {};
 
+        // Only add the fields the manager actually sent
+        if (req.body.name !== undefined) {
+            changes.name = req.body.name;
+        }
+
+        if (req.body.category !== undefined) {
+            changes.category = req.body.category;
+        }
+
+        if (req.body.price !== undefined) {
+            changes.price = Number(req.body.price);
+        }
+
+        if (req.body.onMenu !== undefined) {
+            changes.onMenu = req.body.onMenu;
+        }
+        
         // 3. Update that one item
         const db = getDb();
         const menuCollection = db.collection("menuItems");
