@@ -60,12 +60,13 @@ router.post("/api/menu", async function (req, res) {
 
         // 3. Build the new item (shown on the menu by default)
         const newItem = {
-            name: name,
-            category: category,
-            price: price,
-            onMenu: true
+        name: name,
+        category: category,
+        price: price,
+        onMenu: true,
+        countStock: req.body.countStock === true,
+        stock: 0
         };
-
         // 4. Save it in the menuItems collection
         const db = getDb();
         const menuCollection = db.collection("menuItems");

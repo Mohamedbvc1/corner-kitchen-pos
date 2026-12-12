@@ -13,7 +13,7 @@ async function loadItems() {
     const row = document.createElement("tr");
 
         row.innerHTML =
-      "<td>" + item.name + "</td>" +
+      "<td>" + getIcon(item.category) + " " + item.name + "</td>" + "</td>" +
       "<td>" + item.category + "</td>" +
       "<td>$" + Number(item.price).toFixed(2) + "</td>";
 
@@ -21,17 +21,24 @@ async function loadItems() {
     const cell = document.createElement("td");
     const button = document.createElement("button");
 
+              const label = document.createElement("span");
+    label.className = "switch-label";
+
     if (item.onMenu) {
-      button.textContent = "Yes";
+      button.className = "switch on";
+      label.textContent = "Shown";
     } else {
-      button.textContent = "No";
+      button.className = "switch";
+      label.textContent = "Hidden";
     }
+
 
     button.addEventListener("click", function () {
       toggleItem(item);
     });
 
     cell.appendChild(button);
+      cell.appendChild(label);
     row.appendChild(cell);
 
 
@@ -77,6 +84,7 @@ async function addItem() {
   const category = document.getElementById("newCategory").value;
   const price = document.getElementById("newPrice").value;
 
+  const countStock = document.getElementById("newCountStock").checked;
   const response = await fetch("/api/menu", {
     method: "POST",
     headers: {
@@ -85,7 +93,8 @@ async function addItem() {
     body: JSON.stringify({
       name: name,
       category: category,
-      price: price
+      price: price,
+      countStock: countStock
     })
   });
 
@@ -133,4 +142,21 @@ async function editItem(item) {
   });
 
   loadItems();
+}
+
+// Pick a small picture for each category
+function getIcon(category) {
+  if (category === "Burgers") {
+    return "🍔";
+  }
+  if (category === "Sides") {
+    return "🍟";
+  }
+  if (category === "Drinks") {
+    return "🥤";
+  }
+  if (category === "Specials") {
+    return "⭐";
+  }
+  return "🍽️";
 }

@@ -1,3 +1,35 @@
+/* =========================================
+   staff.css - shared styles for all staff pages
+   ========================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f5f7;
+    color: #222;
+}
+
+/* ---------- Top bar (Orders board page) ---------- */
+
+.staff-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: white;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.staff-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-icon {
+    font-size: 22px;
+    cursor: pointer;
+}
 
 .staff-logo {
     background-color: #f26b1d;
@@ -202,7 +234,7 @@ main.items-page {
 /* Table on the left, Add item box on the right */
 .items-area {
     display: flex;
-    gap: 20px;
+    gap: 12px;
     align-items: flex-start;
 }
 
@@ -239,9 +271,10 @@ main.items-page {
     min-width: 60px;
 }
 
-/* White Add item box */
+/* White Add item box with a light border */
 .add-card {
     background-color: white;
+    border: 1px solid #ddd;
     border-radius: 10px;
     padding: 16px;
     width: 200px;
@@ -259,11 +292,21 @@ main.items-page {
     margin-bottom: 10px;
 }
 
-.add-item input {
+/* Only the Name, Category and Price boxes stretch full width
+   (not the checkbox) */
+.add-item input[type="text"],
+.add-item input[type="number"] {
     width: 100%;
     box-sizing: border-box;
     padding: 10px;
     font-size: 16px;
+}
+
+/* Count stock: small checkbox with its words beside it, on one line */
+/* Count stock checkbox, with space above and below */
+.count-stock {
+  display: block;
+  margin: 16px 0 14px 0;
 }
 
 /* Orange buttons on the menu items page */
@@ -276,4 +319,43 @@ main.items-page {
     background-color: #f28c28;
     color: white;
     cursor: pointer;
+}
+
+/* Sliding switch for Show */
+#itemsTable button.switch {
+    width: 40px;
+    height: 22px;
+    padding: 0;
+    border-radius: 11px;
+    position: relative;
+    background-color: #ccc;
+    vertical-align: middle;
+}
+
+/* The white knob */
+#itemsTable button.switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+/* Switched on: green, knob moves right */
+#itemsTable button.switch.on {
+    background-color: #2e7d4f;
+}
+
+#itemsTable button.switch.on::before {
+    left: 21px;
+}
+
+/* Small word beside the switch (Shown / Hidden) */
+.switch-label {
+    margin-left: 8px;
+    font-size: 13px;
+    color: #555;
 }
