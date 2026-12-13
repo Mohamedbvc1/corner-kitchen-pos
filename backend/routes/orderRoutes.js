@@ -1,3 +1,5 @@
+const visibleMenuItem = {onMenu:true};
+const isSoldOut = item => item.countStock === true ? !(item.stock > 0) : item.soldOut === true;
 import express from "express";
 import { ObjectId } from "mongodb";
 import { getDb } from "../db.js";
@@ -8,120 +10,66 @@ const router = express.Router();
 // Save a new order
 router.post("/api/orders", async function (req, res) {
 
-    // Get the database from db.js
     const db = getDb();
-
-    // The cart: a list like [ { menuItemId: "...", quantity: 2 } ]
-    const cartItems = req.body.items;
-
-    // "Eat here" or "Take out"
-    const orderType = req.body.orderType;
-
-    // An empty cart can't be ordered
-    if (!cartItems || cartItems.length === 0) {
-        res.status(400);
-        res.json({ message: "Your cart is empty" });
-        return;
+    const {items, orderType, paymentId, cardLast4} = req.body || {};
+    if (!Array.isArray(items) || items.length === 0) {
+        return res.status(400).json({message:"Your cart is empty"});
     }
-
+    const quantities = new Map();
+    for (const item of items) {
+        if (!item || typeof item.menuItemId !== "string" || !ObjectId.isValid(item.menuItemId) ||
+            !Number.isInteger(item.quantity) || item.quantity < 1) {
+            return res.status(400).json({message:"Invalid cart item or quantity"});
+        }
+        const key = item.menuItemId.toLowerCase();
+        const quantity = (quantities.get(key) || 0) + item.quantity;
+        if (quantity > 20) return res.status(400).json({message:"You can order up to 20 of one item."});
+        quantities.set(key, quantity);
+    }
+    if (!db) return res.status(503).json({message:"Database is unavailable"});
+    const session = db.client.startSession();
     try {
-        const menuCollection = db.collection("menuItems");
-        const ordersCollection = db.collection("orders");
-
-        const orderItems = [];
-        let subtotal = 0;
-
-        // Check each item in the cart, one by one
-        for (let i = 0; i < cartItems.length; i++) {
-
-            const quantity = Number(cartItems[i].quantity);
-
-            // Max 20 of any one item
-            if (quantity < 1 || quantity > 20) {
-                res.status(400);
-                res.json({ message: "You can order up to 20 of one item. For more, please call the restaurant." });
-                return;
+        // Stock, the order number and the order must commit together.
+        const order = await session.withTransaction(async () => {
+            const menu = db.collection("menuItems");
+            const orders = db.collection("orders");
+            const orderItems = [];
+            let subtotalCents = 0;
+            for (const [key, quantity] of quantities) {
+                const item = await menu.findOne({_id:new ObjectId(key), ...visibleMenuItem}, {session});
+                if (!item || isSoldOut(item) || (item.countStock && !(item.stock >= quantity))) {
+                    throw Object.assign(new Error("An item in your cart is unavailable in that quantity."), {status:409});
+                }
+                if (item.countStock) {
+                    await menu.updateOne({_id:item._id}, [
+                        {$set:{stock:{$subtract:["$stock", quantity]}}},
+                        {$set:{soldOut:{$eq:["$stock", 0]}}}
+                    ], {session});
+                }
+                const lineCents = Math.round(item.price * 100) * quantity;
+                subtotalCents += lineCents;
+                orderItems.push({menuItemId:item._id, name:item.name, price:item.price, quantity, lineTotal:lineCents/100});
             }
-
-            // Get the real item and price from the database (never trust the browser's price)
-            const menuItem = await menuCollection.findOne({
-                _id: new ObjectId(cartItems[i].menuItemId),
-                onMenu: true
-            });
-
-            if (!menuItem) {
-                res.status(400);
-                res.json({ message: "An item in your cart is no longer on the menu" });
-                return;
-            }
-
-            const lineTotal = menuItem.price * quantity;
-            subtotal = subtotal + lineTotal;
-
-            // Keep a copy of the name and price, in case the menu changes later
-            orderItems.push({
-                menuItemId: menuItem._id,
-                name: menuItem.name,
-                price: menuItem.price,
-                quantity: quantity,
-                lineTotal: lineTotal
-            });
-        }
-
-        // GST is 5%, rounded to cents
-        subtotal = Math.round(subtotal * 100) / 100;
-        const gst = Math.round(subtotal * 0.05 * 100) / 100;
-        const total = Math.round((subtotal + gst) * 100) / 100;
-
-        // Step 1: start at 1001, in case this is the very first order
-        let orderNumber = 1001;
-
-        // Step 2: ask for all orders
-        let search = ordersCollection.find();
-
-        // Step 3: put the biggest order number first (-1 means biggest to smallest)
-        search = search.sort({ orderNumber: -1 });
-
-        // Step 4: keep only the first one, the newest order
-        search = search.limit(1);
-
-        // Step 5: get the result as a list (it has 1 order, or 0 if none yet)
-        const lastOrders = await search.toArray();
-
-        // Step 6: if we found an order, take its number and add 1
-        if (lastOrders.length > 0) {
-
-            // The newest order is the first one in the list, at position 0
-            const newestOrder = lastOrders[0];
-
-            // Example: newest is 1005, so the new one is 1006
-            orderNumber = newestOrder.orderNumber + 1;
-        }
-
-        // Build the order
-        const newOrder = {
-            orderNumber: orderNumber,
-            orderType: orderType,
-            items: orderItems,
-            subtotal: subtotal,
-            gst: gst,
-            total: total,
-            paymentId: req.body.paymentId,
-            cardLast4: req.body.cardLast4,
-            status: "placed",
-            createdAt: new Date()
-        };
-
-        // Save it
-        await ordersCollection.insertOne(newOrder);
-
-        res.status(201);
-        res.json({ message: "Order placed", orderNumber: orderNumber, total: total });
-    }
-    catch (error) {
+            const counters = db.collection("counters");
+            const latest = await orders.findOne({}, {session, sort:{orderNumber:-1}, projection:{orderNumber:1}});
+            await counters.updateOne({_id:"orderNumber"}, {$max:{value:latest?.orderNumber ?? 1000}}, {upsert:true, session});
+            const counter = await counters.findOneAndUpdate({_id:"orderNumber"}, {$inc:{value:1}}, {session, returnDocument:"after"});
+            const taxCents = Math.round(subtotalCents * 0.05);
+            const order = {
+                orderNumber:counter.value, orderType, items:orderItems, subtotal:subtotalCents/100,
+                gst:taxCents/100, total:(subtotalCents + taxCents)/100, paymentId, cardLast4,
+                status:"placed", createdAt:new Date()
+            };
+            await orders.insertOne(order, {session});
+            return order;
+        });
+        res.status(201).json({message:"Order placed", orderNumber:order.orderNumber, total:order.total});
+    } catch (error) {
+        if (error.status === 409) return res.status(409).json({message:error.message});
         console.log("Order failed:", error);
-        res.status(500);
-        res.json({ message: "Something went wrong, please try again" });
+        res.status(500).json({message:"Something went wrong, please try again"});
+    } finally {
+        await session.endSession();
     }
 });
 

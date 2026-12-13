@@ -1,4 +1,5 @@
 import express from "express";
+import { isTrustedStaff, startLoginSession } from "./managerRoutes.js";
 import crypto from "crypto";
 import { getDb } from "../db.js";
 
@@ -20,7 +21,7 @@ router.post("/register", async function (req, res) {
     const email = req.body.email;
     const password = req.body.password;
     const confirmPassword = req.body.confirmPassword;
-    const role = req.body.role;
+    const role = "client";
 
     // 2. If the two passwords are not the same, stop here
     if (password !== confirmPassword) {
@@ -86,6 +87,11 @@ router.post("/login", checkCredentials, function (req, res) {
     const role = req.user.role;
 
     console.log("Role is:", role);
+
+    startLoginSession(req, res, req.user);
+    if (isTrustedStaff(req.user)) {
+        return res.redirect("/staff-orders.html");
+    }
 
     // Admins go to the admin door
     if (role === "admin") {
