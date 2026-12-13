@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Corner Kitchen - Manager</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            :root {
+                --orange: #f26b1d;
+                --background: #f4f5f7;
+                --line: #e0e0e0;
+                --text: #222;
+                --muted: #555;
+            }
+            body {
+                margin: 0;
+                font: 15px Arial,Helvetica,sans-serif;
+                color: var(--text);
+                background: var(--background);
+                min-height: 100vh;
+            }
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 205px;
+                padding: 20px 14px;
+                background: white;
+                border-right: 1px solid var(--line);
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                color: var(--text);
+                text-decoration: none;
+                margin: 0 0 28px;
+                padding: 0 5px;
+                line-height: 1.1;
+            }
+            .logo {
+                background: var(--orange);
+                color: #fff;
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                width: 34px;
+                height: 34px;
+            }
+            nav {
+                display: grid;
+                gap: 6px;
+            }
+            nav a {
+                color: var(--text);
+                padding: 13px 15px;
+                border-radius: 11px;
+                text-decoration: none;
+            }
+            nav a:hover {
+                background: #eceef1;
+            }
+            nav a.active {
+                background: var(--orange);
+                color: #fff;
+                font-weight: bold;
+            }
+            .account {
+                margin-top: auto;
+                background: var(--background);
+                border-radius: 12px;
+                padding: 12px;
+            }
+            .account p {
+                margin: 0 0 10px;
+                font-weight: bold;
+            }
+            .account button {
+                width: 100%;
+            }
+            main {
+                margin-left: 205px;
+                padding: 20px 24px;
+                max-width: 1600px;
+            }
+            .page-header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+            h1 {
+                font-size: 22px;
+                margin: 0 0 4px;
+            }
+            h2 {
+                font-size: 18px;
+                margin: 0 0 15px;
+            }
+            .muted {
+                color: var(--muted);
+                margin: 0 0 12px;
+            }
+            .small {
+                font-size: 13px;
+                margin-top: 14px;
+            }
+            .panel,.table-wrap {
+                border: 1px solid var(--line);
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 1px 3px rgba(0,0,0,.1);
+            }
+            .panel {
+                padding: 17px;
+            }
+            .split {
+                display: grid;
+                grid-template-columns: minmax(0,2.3fr) minmax(230px,1fr);
+                gap: 18px;
+                align-items: start;
+            }
+            .inventory-split {
+                grid-template-columns: minmax(0,1.8fr) minmax(230px,1fr);
+            }
+            button {
+                font: inherit;
+                font-weight: bold;
+                border: 1px solid transparent;
+                border-radius: 8px;
+                padding: 8px 14px;
+                cursor: pointer;
+            }
+            button:disabled {
+                opacity: .5;
+                cursor: wait;
+            }
+            button.outline {
+                border-color: #555;
+                background: white;
+                color: var(--text);
+            }
+            button.primary {
+                background: var(--orange);
+                color: white;
+            }
+            button.wide {
+                width: 100%;
+                margin-top: 13px;
+            }
+            button.compact {
+                padding: 4px 11px;
+                font-size: 13px;
+                border-radius: 20px;
+            }
+            button:focus-visible,a:focus-visible,input:focus-visible {
+                outline: 3px solid #ad5312;
+                outline-offset: 3px;
+            }
+            .stats,.dashboard {
+                display: grid;
+                grid-template-columns: repeat(4,minmax(0,1fr));
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+            .stats span {
+                display: block;
+                color: var(--muted);
+                font-size: 13px;
+                margin-bottom: 5px;
+            }
+            .stats strong {
+                font-size: 25px;
+            }
+            .dashboard {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+            .tile {
+                text-decoration: none;
+                color: var(--text);
+            }
+            .tile:hover {
+                border-color: var(--orange);
+            }
+            .tile strong {
+                color: #a8480b;
+            }
+            #message {
+                color: #23704a;
+                margin: 0 0 12px;
+            }
+            #message:empty {
+                display: none;
+            }
+            #message.error {
+                color: #b23836;
+            }
+            [hidden] {
+                display: none!important;
+            }
+            @media(max-width:1000px) {
+                .split,.inventory-split {
+                    grid-template-columns: 1fr;
+                }
+                .stats {
+                    grid-template-columns: repeat(2,minmax(0,1fr));
+                }
+            }
+            @media(max-width:650px) {
+                .sidebar {
+                    position: static;
+                    width: auto;
+                    padding: 12px;
+                    border-right: 0;
+                    border-bottom: 1px solid var(--line);
+                }
+                .brand {
+                    margin-bottom: 8px;
+                }
+                nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 4px;
+                }
+                nav a {
+                    padding: 8px;
+                }
+                .account {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    margin-top: 8px;
+                }
+                .account p {
+                    margin: 0;
+                }
+                .account button {
+                    width: auto;
+                }
+                main {
+                    margin: 0;
+                    padding: 18px 12px;
+                }
+                h1 {
+                    font-size: 25px;
+                }
+                .dashboard {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+        <script src="/manager-assets/manager.js" defer></script>
+    </head>
+    <body data-page="home">
+        <aside class="sidebar">
+            <a class="brand" href="/manager">
+                <span class="logo">🍔</span>
+                <strong>Corner<br>Kitchen</strong>
+            </a>
+            <nav aria-label="Manager navigation">
+                <a href="/staff-orders.html">Orders board</a>
+                <a href="/manager" class="active" aria-current="page">Manager</a>
+                <a href="/manager/menu-items">Menu items</a>
+                <a href="/manager/inventory">Inventory</a>
+                <a href="/manager/staff">Staff</a>
+                <a href="/manager/sales-report">Sales report</a>
+            </nav>
+            <div class="account">
+                <p id="accountName">Staff</p>
+                <button id="signOut" class="outline">Sign out</button>
+            </div>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <h1>Manager</h1>
+                    <p class="muted" id="subtitle">Manage the restaurant menu, inventory, staff and daily sales.</p>
+                </div>
+            </header>
+            <p id="message" role="status" aria-live="polite"></p>
+            <section class="dashboard">
+                <a class="panel tile" href="/manager/menu-items">
+                    <h2>Menu items</h2>
+                    <p>Add, edit, show or hide food and drinks.</p>
+                    <strong>Open menu items →</strong>
+                </a>
+                <a class="panel tile" href="/manager/inventory">
+                    <h2>Inventory</h2>
+                    <p>Check stock and restock cans and bottles.</p>
+                    <strong>Open inventory →</strong>
+                </a>
+                <a class="panel tile" href="/manager/staff">
+                    <h2>Staff</h2>
+                    <p>View trusted restaurant staff accounts.</p>
+                    <strong>Open staff →</strong>
+                </a>
+                <a class="panel tile" href="/manager/sales-report">
+                    <h2>Sales report</h2>
+                    <p>See today’s paid orders and sales totals.</p>
+                    <strong>Open sales report →</strong>
+                </a>
+            </section>
+        </main>
+    </body>
+</html>

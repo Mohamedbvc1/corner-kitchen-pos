@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Corner Kitchen - Inventory</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            :root {
+                --orange: #f26b1d;
+                --background: #f4f5f7;
+                --line: #e0e0e0;
+                --text: #222;
+                --muted: #555;
+            }
+            body {
+                margin: 0;
+                font: 15px Arial,Helvetica,sans-serif;
+                color: var(--text);
+                background: var(--background);
+                min-height: 100vh;
+            }
+            .sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 205px;
+                padding: 20px 14px;
+                background: white;
+                border-right: 1px solid var(--line);
+                display: flex;
+                flex-direction: column;
+            }
+            .brand {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                color: var(--text);
+                text-decoration: none;
+                margin: 0 0 28px;
+                padding: 0 5px;
+                line-height: 1.1;
+            }
+            .logo {
+                background: var(--orange);
+                color: #fff;
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                width: 34px;
+                height: 34px;
+            }
+            nav {
+                display: grid;
+                gap: 6px;
+            }
+            nav a {
+                color: var(--text);
+                padding: 13px 15px;
+                border-radius: 11px;
+                text-decoration: none;
+            }
+            nav a:hover {
+                background: #eceef1;
+            }
+            nav a.active {
+                background: var(--orange);
+                color: #fff;
+                font-weight: bold;
+            }
+            .account {
+                margin-top: auto;
+                background: var(--background);
+                border-radius: 12px;
+                padding: 12px;
+            }
+            .account p {
+                margin: 0 0 10px;
+                font-weight: bold;
+            }
+            .account button {
+                width: 100%;
+            }
+            main {
+                margin-left: 205px;
+                padding: 20px 24px;
+                max-width: 1600px;
+            }
+            .page-header {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 15px;
+            }
+            h1 {
+                font-size: 22px;
+                margin: 0 0 4px;
+            }
+            h2 {
+                font-size: 18px;
+                margin: 0 0 15px;
+            }
+            .muted {
+                color: var(--muted);
+                margin: 0 0 12px;
+            }
+            .small {
+                font-size: 13px;
+                margin-top: 14px;
+            }
+            .panel,.table-wrap {
+                border: 1px solid var(--line);
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 1px 3px rgba(0,0,0,.1);
+            }
+            .panel {
+                padding: 17px;
+            }
+            .split {
+                display: grid;
+                grid-template-columns: minmax(0,2.3fr) minmax(230px,1fr);
+                gap: 18px;
+                align-items: start;
+            }
+            .inventory-split {
+                grid-template-columns: minmax(0,1.8fr) minmax(230px,1fr);
+            }
+            .table-wrap {
+                overflow-x: auto;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+            th,td {
+                padding: 12px 11px;
+                border-bottom: 1px solid var(--line);
+            }
+            th {
+                text-transform: uppercase;
+                font-size: 11px;
+                letter-spacing: .4px;
+                color: #777;
+            }
+            tbody tr:last-child td,tfoot td {
+                border-bottom: 0;
+            }
+            tfoot {
+                background: #f8f7f5;
+                font-weight: bold;
+            }
+            .item-icon {
+                display: inline-grid;
+                place-items: center;
+                width: 29px;
+                height: 29px;
+                border-radius: 7px;
+                background: #f3e4d9;
+                margin-right: 10px;
+            }
+            tr.is-hidden {
+                color: #999;
+            }
+            label {
+                display: block;
+                font-size: 13px;
+                font-weight: bold;
+                margin: 10px 0 5px;
+            }
+            input:not([type=checkbox]) {
+                width: 100%;
+                min-width: 0;
+                padding: 11px;
+                border: 1px solid #d6d6d6;
+                border-radius: 9px;
+                font: inherit;
+                background: white;
+            }
+            input[type=checkbox] {
+                appearance: none;
+                flex: 0 0 34px;
+                width: 34px;
+                height: 19px;
+                border-radius: 20px;
+                background: #ccc;
+                cursor: pointer;
+                position: relative;
+                margin: 0;
+            }
+            input[type=checkbox]::after {
+                content: "";
+                position: absolute;
+                left: 3px;
+                top: 3px;
+                width: 13px;
+                height: 13px;
+                border-radius: 50%;
+                background: #fff;
+            }
+            input[type=checkbox]:checked {
+                background: #2e7d4f;
+            }
+            input[type=checkbox]:checked::after {
+                left: 18px;
+            }
+            .switch-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                margin: 20px 0;
+                font-weight: normal;
+            }
+            .two {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            #restockForm .two {
+                margin-top: 12px;
+            }
+            button {
+                font: inherit;
+                font-weight: bold;
+                border: 1px solid transparent;
+                border-radius: 8px;
+                padding: 8px 14px;
+                cursor: pointer;
+            }
+            button:disabled {
+                opacity: .5;
+                cursor: wait;
+            }
+            button.outline {
+                border-color: #555;
+                background: white;
+                color: var(--text);
+            }
+            button.primary {
+                background: var(--orange);
+                color: white;
+            }
+            button.wide {
+                width: 100%;
+                margin-top: 13px;
+            }
+            button.compact {
+                padding: 4px 11px;
+                font-size: 13px;
+                border-radius: 20px;
+            }
+            button:focus-visible,a:focus-visible,input:focus-visible {
+                outline: 3px solid #ad5312;
+                outline-offset: 3px;
+            }
+            .status {
+                border-radius: 20px;
+                padding: 4px 9px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+            .status.ok {
+                color: #247348;
+                background: #dceee1;
+            }
+            .status.low {
+                color: #97651d;
+                background: #f7e8c6;
+            }
+            .status.out {
+                color: #b23836;
+                background: #f7dfdc;
+            }
+            .inline-switch {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                margin: 0;
+            }
+            #message {
+                color: #23704a;
+                margin: 0 0 12px;
+            }
+            #message:empty {
+                display: none;
+            }
+            #message.error {
+                color: #b23836;
+            }
+            [hidden] {
+                display: none!important;
+            }
+            @media(max-width:1000px) {
+                .split,.inventory-split {
+                    grid-template-columns: 1fr;
+                }
+                .stats {
+                    grid-template-columns: repeat(2,minmax(0,1fr));
+                }
+            }
+            @media(max-width:650px) {
+                .sidebar {
+                    position: static;
+                    width: auto;
+                    padding: 12px;
+                    border-right: 0;
+                    border-bottom: 1px solid var(--line);
+                }
+                .brand {
+                    margin-bottom: 8px;
+                }
+                nav {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 4px;
+                }
+                nav a {
+                    padding: 8px;
+                }
+                .account {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    margin-top: 8px;
+                }
+                .account p {
+                    margin: 0;
+                }
+                .account button {
+                    width: auto;
+                }
+                main {
+                    margin: 0;
+                    padding: 18px 12px;
+                }
+                h1 {
+                    font-size: 25px;
+                }
+                .dashboard {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+        <script src="/manager-assets/manager.js" defer></script>
+    </head>
+    <body data-page="inventory">
+        <aside class="sidebar">
+            <a class="brand" href="/manager">
+                <span class="logo">🍔</span>
+                <strong>Corner<br>Kitchen</strong>
+            </a>
+            <nav aria-label="Manager navigation">
+                <a href="/staff-orders.html">Orders board</a>
+                <a href="/manager">Manager</a>
+                <a href="/manager/menu-items">Menu items</a>
+                <a href="/manager/inventory" class="active" aria-current="page">Inventory</a>
+                <a href="/manager/staff">Staff</a>
+                <a href="/manager/sales-report">Sales report</a>
+            </nav>
+            <div class="account">
+                <p id="accountName">Staff</p>
+                <button id="signOut" class="outline">Sign out</button>
+            </div>
+        </aside>
+        <main>
+            <header class="page-header">
+                <div>
+                    <h1>Inventory</h1>
+                    <p class="muted" id="subtitle">Only ready-made items you buy and resell are counted. Each order should lower the count.</p>
+                </div>
+            </header>
+            <p id="message" role="status" aria-live="polite"></p>
+            <div class="split inventory-split">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>In stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryRows"></tbody>
+                    </table>
+                </div>
+                <form id="restockForm" class="panel" hidden>
+                    <h2 id="restockTitle">Restock</h2>
+                    <p class="muted" id="currentStock"></p>
+                    <label for="quantity">How many cans or bottles arrived?</label>
+                    <input id="quantity" type="number" min="1" max="100000" step="1" placeholder="24" required>
+                    <div class="two">
+                        <button class="outline" type="button" id="cancelRestock">Cancel</button>
+                        <button class="primary" type="submit">Add</button>
+                    </div>
+                    <p class="muted small">Whole numbers above 0 only.</p>
+                </form>
+            </div>
+        </main>
+    </body>
+</html>
