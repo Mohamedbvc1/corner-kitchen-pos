@@ -13,7 +13,7 @@ async function loadItems() {
     const row = document.createElement("tr");
 
         row.innerHTML =
-      "<td>" + getIcon(item.category) + " " + item.name + "</td>" + "</td>" +
+      "<td>" + getIcon(item.category) + " " + item.name + "</td>" +
       "<td>" + item.category + "</td>" +
       "<td>$" + Number(item.price).toFixed(2) + "</td>";
 

@@ -55,6 +55,14 @@ router.post("/api/orders", async function (req, res) {
                 return;
             }
 
+
+                        // Counted items: don't sell more than we have
+            if (menuItem.countStock === true && menuItem.stock < quantity) {
+                res.status(400);
+                res.json({ message: "Sorry, only " + menuItem.stock + " " + menuItem.name + " left" });
+                return;
+            }
+
             const lineTotal = menuItem.price * quantity;
             subtotal = subtotal + lineTotal;
 
@@ -114,6 +122,18 @@ router.post("/api/orders", async function (req, res) {
 
         // Save it
         await ordersCollection.insertOne(newOrder);
+
+                // Lower the stock for counted items (like cans)
+        for (let i = 0; i < orderItems.length; i++) {
+
+            const soldItem = orderItems[i];
+
+            // Only items with countStock: true are changed
+            await menuCollection.updateOne(
+                { _id: soldItem.menuItemId, countStock: true },
+                { $inc: { stock: -soldItem.quantity } }
+            );
+        }
 
         res.status(201);
         res.json({ message: "Order placed", orderNumber: orderNumber, total: total });

@@ -19,6 +19,7 @@ import { connectToDatabase } from "./db.js";
 import menuRoutes from "./routes/menuRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import inventoryRoutes from "./routes/inventoryRoutes.js";
 
 
 
@@ -54,6 +55,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(menuRoutes);
 app.use(orderRoutes);  
 app.use(authRoutes);  //Plugs it in
+app.use(inventoryRoutes);
 
 
 // Assignment 2: return my name only when instructor and password are correct

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Kitchen - inventory</title>
+    <link rel="stylesheet" href="css/staff.css">
+     <link rel="stylesheet" href="css/inventory.css">
+
+</head>
+<body>
+
+    <div class="staff-layout">
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <span class="staff-logo">🍔</span>
+            <span class="staff-name">Corner Kitchen</span>
+        </div>
+
+        <a href="staff-orders.html" class="side-link">Orders board</a>
+        <a href="menu-items.html" class="side-link ">Menu items</a>
+        <a href="inventory.html" class="side-link active">Inventory</a>
+        <a href="sales-report.html" class="side-link">Sales report</a>
+        <a href="staff.html" class="side-link">Staff</a>
+    </nav>
+
+    <!-- Error message (hidden until needed) -->
+    <div id="errorMessage" class="error-message"></div>
+
+    <!-- Three columns -->
+    <main class="items-page">
+        
+       <h1 class="page-title">Inventory</h1>
+        <p class="page-subtitle">Only ready-made items you buy and resell are counted.</p>
+
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>In stock</th>
+                    <th>Status</th>
+                    <th>Restock</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryBody">
+            </tbody>
+        </table>
+
+        <p id="restockMessage"></p>
+
+        <div id="restockWindow" class="restock-window hidden">
+            <h2 id="restockTitle">Restock</h2>
+            <p id="restockNow" class="small-note">In stock now: 0</p>
+
+            <label for="restockAmount">How many cans arrived?</label>
+
+            <input id="restockAmount" type="number" step="1" min="1">
+
+            <div class="restock-buttons">
+                <button id="cancelRestock" class="cancel-button">Cancel</button>
+                <button id="addRestock" class="add-button">Add</button>
+            </div>
+
+            <p class="small-note">Whole numbers above 0 only.</p>
+        </div>
+
+    </main>
+</div>
+
+  <script src="js/inventory.js"></script>
+</body>
+</html>

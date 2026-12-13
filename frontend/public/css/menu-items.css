@@ -1,0 +1,131 @@
+/* ---------- Menu items page ---------- */
+
+
+/* Table on the left, Add item box on the right */
+.items-area {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+/* Table: only as wide as it needs */
+#itemsTable {
+    width: auto;
+    border-collapse: collapse;
+}
+
+/* Every cell: small even gap, light line under it, one line of text */
+#itemsTable th,
+#itemsTable td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+/* Name column: the most room */
+#itemsTable th:nth-child(1),
+#itemsTable td:nth-child(1) {
+    min-width: 160px;
+}
+
+/* Category column */
+#itemsTable th:nth-child(2),
+#itemsTable td:nth-child(2) {
+    min-width: 90px;
+}
+
+/* Price column */
+#itemsTable th:nth-child(3),
+#itemsTable td:nth-child(3) {
+    min-width: 60px;
+}
+
+/* White Add item box with a light border */
+.add-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    width: 200px;
+}
+
+.add-card h2 {
+    margin-top: 0;
+}
+
+/* Add item boxes, stacked one under another */
+.add-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Only the Name, Category and Price boxes stretch full width
+   (not the checkbox) */
+.add-item input[type="text"],
+.add-item input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* Count stock: small checkbox with its words beside it, on one line */
+/* Count stock checkbox, with space above and below */
+.count-stock {
+  display: block;
+  margin: 16px 0 14px 0;
+}
+
+/* Orange buttons on the menu items page */
+.add-item button,
+#itemsTable button {
+    padding: 8px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f28c28;
+    color: white;
+    cursor: pointer;
+}
+
+/* Sliding switch for Show */
+#itemsTable button.switch {
+    width: 40px;
+    height: 22px;
+    padding: 0;
+    border-radius: 11px;
+    position: relative;
+    background-color: #ccc;
+    vertical-align: middle;
+}
+
+/* The white knob */
+#itemsTable button.switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+/* Switched on: green, knob moves right */
+#itemsTable button.switch.on {
+    background-color: #2e7d4f;
+}
+
+#itemsTable button.switch.on::before {
+    left: 21px;
+}
+
+/* Small word beside the switch (Shown / Hidden) */
+.switch-label {
+    margin-left: 8px;
+    font-size: 13px;
+    color: #555;
+}
