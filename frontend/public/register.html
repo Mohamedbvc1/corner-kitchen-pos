@@ -14,7 +14,7 @@
 
         <!-- name="username" becomes req.body.username -->
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" required>
+        <input type="text" id="username" name="username" required autocomplete="off">
 
         
          <!-- name="email" becomes req.body.email -->
@@ -25,7 +25,10 @@
         <!-- name="password" becomes req.body.password -->
         <label for="password">Password</label>
         
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password" name="password" required autocomplete="new-password" minlength="8"
+pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+title="At least 8 characters, with one capital letter, one number and one special character">
+        
 
         <input type="password" name="confirmPassword" placeholder="Confirm password" required>
 
@@ -33,6 +36,6 @@
         <button type="submit">Register</button>
 
     </form>
-
+    <script src="js/showPassword.js"></script>
 </body>
 </html>

@@ -29,6 +29,19 @@ router.post("/register", async function (req, res) {
         return;
     }
 
+    // 2b. The password must be strong:
+    // at least 8 characters, one capital, one number, one special character
+    const longEnough = password.length >= 8;
+    const hasCapital = /[A-Z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+    if (longEnough === false || hasCapital === false || hasNumber === false || hasSpecial === false) {
+        res.status(400);
+        res.send("Password must be at least 8 characters, with one capital letter, one number and one special character");
+        return;
+    }
+
     try {
         // 3. Get the "users" collection from our database
         const usersCollection = db.collection("users");
@@ -59,7 +72,8 @@ router.post("/register", async function (req, res) {
         await usersCollection.insertOne(newUser);
 
         // 8. Reply to the browser
-        res.json({ message: "User Created" });
+        //res.json({ message: "User Created" });
+        res.redirect("/menu.html");
     }
     catch (error) {
         console.log("Register failed:", error);
