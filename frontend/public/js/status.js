@@ -182,6 +182,19 @@ async function loadOrder() {
 
         showOrder(result);
 
+                showOrder(result);
+
+        // Once the order is picked up or cancelled,
+        // forget it so My order stops opening it
+        if (result.status === "pickedup" || result.status === "cancelled") {
+            const savedNumber = localStorage.getItem("lastOrderNumber");
+
+            // Only forget it if it's the same order this page is showing
+            if (savedNumber === orderNumber) {
+                localStorage.removeItem("lastOrderNumber");
+            }
+        }
+
     } catch (error) {
         console.log(error);
         showError("Could not reach the restaurant. Please try again.");

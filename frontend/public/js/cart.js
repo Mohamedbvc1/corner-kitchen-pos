@@ -104,5 +104,16 @@ document.getElementById("checkoutButton").addEventListener("click", function () 
 });
 
 
+// Clear cart button empties the whole cart
+document.getElementById("clearCartButton").addEventListener("click", function () {
+  // Ask first, so one wrong click doesn't lose the order
+  const sure = confirm("Remove everything from your cart?");
+  if (sure === true) {
+    clearCart();
+    //showCart();
+    window.location.href = "menu.html";
+  }
+});
+
 // Run it when the page opens
 showCart();
