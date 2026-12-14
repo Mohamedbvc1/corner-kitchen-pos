@@ -36,27 +36,30 @@
     gap: 12px;
 }
 
+
 /* One card */
 .item-card {
-    border: 1px solid #eeeeee;
-    border-radius: 12px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    position: relative;      /* so the Sold out tag can sit on top */
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative; /* so the Sold out tag can sit on top */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10); /* soft shadow */
 }
+
 
 /* The coloured picture tile */
 .item-picture {
-    height: 70px;
-    background-color: #fdeee4;
-    border-radius: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    overflow: hidden;
+  height: 70px;
+    background: linear-gradient(135deg, #ffd9bd, #fff2c7); /* light peach to cream */
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  overflow: hidden;
 }
 
 /* A real photo fills the tile */
@@ -66,22 +69,41 @@
     object-fit: cover;
 }
 
+
+/* Name on the left, price on the right */
+
+
 .item-name {
     font-size: 14px;
 }
 
 /* Price on the left, Add on the right */
+/* Name on the left, price on the right */
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px; /* a little room under the picture */
+}
+
+/* Minus, number and plus close together, Add on the right */
 .item-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;        /* push to the bottom of the card */
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: auto; /* push to the bottom of the card */
+}
+
+/* Push Add to the right end of the row */
+.item-bottom .add-button {
+  margin-left: auto;
 }
 
 .item-price {
-    font-weight: bold;
+  font-weight: bold;
+  padding-right: 6px; /* keep the price off the card's edge */
 }
-
 /* Orange Add button */
 .add-button {
     background-color: #f26b1d;
@@ -142,4 +164,48 @@
 /* Room at the bottom so the bar doesn't cover the last cards */
 main {
     padding-bottom: 90px;
+}
+
+.qty-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.qty-number {
+    min-width: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Minus, number, plus and Add in one row */
+.item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;        /* push to the bottom of the card */
+}
+
+/* Round minus and plus buttons */
+.qty-button {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* The number between minus and plus */
+.qty-number {
+    min-width: 18px;
+    text-align: center;
+    font-weight: bold;
 }

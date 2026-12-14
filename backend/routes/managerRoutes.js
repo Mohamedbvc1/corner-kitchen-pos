@@ -249,7 +249,7 @@ router.put("/api/manager/staff/:id/active", requireStaff, async function (req, r
             gst += cents(order.gst);
             total += cents(order.total);
             orders.push({
-                orderNumber:order.orderNumber, paidAt:order.createdAt, customer:'—',
+                orderNumber:order.orderNumber, paidAt:order.createdAt, customer: order.orderType || 'Guest',
                 itemCount:order.items.reduce((sum,item) => sum + item.quantity, 0),
                 subtotal:order.subtotal, gst:order.gst, total:order.total
             });
