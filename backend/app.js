@@ -97,3 +97,14 @@ app.get("/", (req, res) => {
   // the response should return my index.html;
   res.sendFile(path.join(publicFolderPath, "../index.html"));
 });
+app.post("/api/assignment2/abdel", (req, res) => {
+    const instructor = req.body?.instructor;
+    const password = req.body?.password;
+
+    if (password && instructor === "Will" &&
+        password === process.env.ASSIGNMENT_PASSWORD) {
+        res.type("text/plain").send("Abdel Bouhadrah");
+    } else {
+        res.status(401).send("Access denied");
+    }
+});
