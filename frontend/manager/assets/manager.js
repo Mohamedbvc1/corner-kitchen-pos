@@ -83,8 +83,8 @@ async function loadInventory() {
     for (const item of items) {
         const row = document.createElement('tr'); itemCell(row, item); cell(row, item.stock);
         const badge = document.createElement('span');
-        badge.className = 'status ' + (item.stock === 0 ? 'out' : item.stock <= 5 ? 'low' : 'ok');
-        badge.textContent = item.stock === 0 ? 'Sold out' : item.stock <= 5 ? 'Low' : 'OK';
+        badge.className = 'status ' + (item.stock === 0 ? 'out' : item.stock < 12 ? 'low' : 'ok');
+        badge.textContent = item.stock === 0 ? 'Sold out' : item.stock < 12 ? 'Low' : 'OK';
         cell(row, '').append(badge);
         cell(row, '').append(button('Restock', () => {
             restockingItem = item; byId('restockTitle').textContent = 'Restock ' + item.name;
@@ -95,12 +95,50 @@ async function loadInventory() {
 }
 async function loadStaff() {
     const staff = await api('/api/manager/staff');
-    const tbody = byId('staffRows'); tbody.replaceChildren();
-    if (!staff.length) emptyRow(tbody, 3, 'No staff accounts found.');
+    const tbody = byId('staffRows');
+    tbody.replaceChildren();
+    if (!staff.length) emptyRow(tbody, 4, 'No staff accounts found.');
     for (const person of staff) {
-        const row = document.createElement('tr'); cell(row, person.name); cell(row, person.email || '—'); cell(row, person.role); tbody.append(row);
+        const row = document.createElement('tr');
+        cell(row, person.name);
+        cell(row, person.email || '—');
+        cell(row, person.role);
+
+        // New: a cell with an On/Off button
+        const statusCell = document.createElement('td');
+        const button = document.createElement('button');
+        if (person.active) {
+            button.textContent = 'On';
+        } else {
+            button.textContent = 'Off';
+            button.className = 'off';
+        }
+
+        // When pressed, flip the account on or off
+        button.addEventListener('click', async function () {
+            const response = await fetch('/api/manager/staff/' + person.id + '/active', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ active: !person.active })
+            });
+            const result = await response.json();
+            const message = byId('message');
+            message.textContent = result.message;
+            if (response.ok) {
+                message.className = '';
+                loadStaff();
+            } else {
+                message.className = 'error';
+            }
+        });
+
+        statusCell.append(button);
+        row.append(statusCell);
+        tbody.append(row);
     }
 }
+
+
 async function loadReport() {
     const report = await api('/api/reports/sales');
     byId('subtitle').textContent = report.dateLabel + ' · paid orders only';

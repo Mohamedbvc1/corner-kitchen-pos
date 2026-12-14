@@ -2,6 +2,8 @@ import express from 'express';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { ObjectId } from 'mongodb';
+
+
 const roles = ['admin', 'manager', 'staff'];
 const timeZone = 'America/Edmonton';
 const dayKey = date => new Intl.DateTimeFormat('en-CA', {timeZone, year:'numeric', month:'2-digit', day:'2-digit'}).format(date);
@@ -11,7 +13,19 @@ const id = value => /^[a-f0-9]{24}$/i.test(String(value)) ? new ObjectId(String(
 function publicItem(item) {
     return {_id:String(item._id), name:String(item.name || ''), category:String(item.category || ''), price:Number(item.price || 0), onMenu:typeof item.onMenu === 'boolean' ? item.onMenu : item.available === true, countStock:item.countStock === true, stock:stock(item)};
 }
-function publicUser(user) { return {name:user.name || user.username || 'Staff', email:user.email || '', role:user.role}; }
+
+function publicUser(user) {
+    return {
+        id: String(user._id),
+        name: user.name || user.username || 'Staff',
+        email: user.email || '',
+        role: user.role,
+        // Older accounts have no active field, so treat them as on
+        active: user.active !== false
+    };
+}
+
+
 function fail(res, status, message) { return res.status(status).json({message}); }
 // Match the password format used by the existing sign-in route.
 function passwordMatches(password, user) {
@@ -35,8 +49,9 @@ const cookieName = 'manager_session';
 const maxAge = 3600000;
 const allowed = new Set((process.env.MANAGER_ALLOWED_USERS || '').split(',').map(s => s.trim()).filter(Boolean));
 const tokenFrom = req => (req.headers.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith(cookieName + '='))?.slice(cookieName.length + 1);
+
 export function isTrustedStaff(user) {
-    return roles.includes(user.role) && allowed.has(user.username);
+    return roles.includes(user.role);
 }
 export function startLoginSession(req, res, user) {
     for (const [token,session] of sessions) if (session.expires <= Date.now()) sessions.delete(token);
@@ -76,16 +91,25 @@ export function createManagerRouter(getDb, pages) {
     router.post('/api/manager/login', async (req,res) => {
         const {username,password} = req.body || {};
         if (typeof username !== 'string' || typeof password !== 'string' || username.length > 150 || password.length > 300) return fail(res,400,'Enter valid credentials.');
-        if (!allowed.size) return fail(res,503,'Manager access has not been configured.');
+        
         const user = await collection('users').findOne({$or:[{username:username.trim()},{email:username.trim()}]});
         if (!user || !isTrustedStaff(user) || !passwordMatches(password,user)) return fail(res,403,'Invalid staff credentials.');
+
+        // Stop an account that is switched off
+        if (user.active === false) {
+            return fail(res, 403, 'This account is switched off.');
+        }
+
         startLoginSession(req, res, user);
         res.json({message:'Signed in.'});
     });
     router.post('/api/manager/logout',(req,res) => { sessions.delete(tokenFrom(req)); res.clearCookie(cookieName,{path:'/',httpOnly:true,sameSite:'strict'}); res.json({message:'Signed out.'}); });
+    
     router.get('/api/manager/me',requireStaff,(req,res) => res.json(publicUser(req.managerUser)));
     const screens = {'/manager':'manager.html','/manager/menu-items':'menu-items.html','/manager/inventory':'inventory.html','/manager/staff':'staff.html','/manager/sales-report':'sales-report.html'};
     for (const [url,file] of Object.entries(screens)) router.get(url,requireStaff,(req,res) => res.sendFile(path.join(pages,file)));
+    
+    
     router.get('/api/manager/menu/all',requireStaff,async (req,res) => res.json((await collection('menuItems').find().sort({name:1}).toArray()).map(publicItem)));
     router.post('/api/manager/menu',requireStaff,async (req,res) => {
         const values = menuValues(req.body || {});
@@ -121,10 +145,95 @@ export function createManagerRouter(getDb, pages) {
         if (!result.matchedCount) return fail(res,404,'Stock-counted item not found.');
         res.json({message:'Stock updated.'});
     });
+    
     router.get('/api/manager/staff',requireStaff,async (req,res) => {
-        const staff = await collection('users').find({role:{$in:roles},username:{$in:[...allowed]}},{projection:{name:1,username:1,email:1,role:1}}).sort({username:1}).toArray();
+        const staff = await collection('users').find({role:{$in:roles}},{projection:{name:1,username:1,email:1,role:1,active:1}}).sort({username:1}).toArray();
         res.json(staff.map(publicUser));
     });
+    
+
+    
+    // Create a new staff account (admin or manager only)
+    router.post('/api/manager/staff', requireStaff, async (req, res) => {
+        // Only admins and managers can add staff
+        if (req.managerUser.role !== 'admin' && req.managerUser.role !== 'manager') {
+            return fail(res, 403, 'Only an admin or manager can add staff.');
+        }
+
+        // Read the form values
+        const name = String(req.body.name || '').trim();
+        const username = String(req.body.username || '').trim();
+        const email = String(req.body.email || '').trim();
+        const password = String(req.body.password || '');
+        const role = String(req.body.role || '');
+
+        // Check that nothing is missing
+        if (!name || !username || !email || !password) {
+            return fail(res, 400, 'Fill in every field.');
+        }
+
+        // Check the role is one we allow
+        if (!roles.includes(role)) {
+            return fail(res, 400, 'Pick a valid role.');
+        }
+
+        // Stop two accounts having the same username or email
+        const existing = await collection('users').findOne({
+            $or: [{ username: username }, { email: email }]
+        });
+        if (existing) {
+            return fail(res, 400, 'That username or email is already used.');
+        }
+
+        // Hash the password the same way the sign-in checks it
+        const salt = crypto.randomBytes(16).toString('hex');
+        const hash = crypto.pbkdf2Sync(password, salt, 10, 64, 'sha512');
+        const hashedPassword = hash.toString('hex');
+
+        // Save the new staff member
+        await collection('users').insertOne({
+            name: name,
+            username: username,
+            email: email,
+            role: role,
+            salt: salt,
+            hashedPassword: hashedPassword
+        });
+
+        res.status(201);
+        res.json({ message: 'Staff account created.' });
+    });
+
+
+    // Turn a staff account on or off
+router.put("/api/manager/staff/:id/active", requireStaff, async function (req, res) {
+    // Only an admin or manager can do this
+    if (req.managerUser.role !== "admin" && req.managerUser.role !== "manager") {
+        return fail(res, 403, "Only an admin or manager can change this.");
+    }
+
+    // true means on, false means off
+    const active = req.body.active === true;
+
+    // Don't let someone switch themselves off
+    if (String(req.managerUser._id) === req.params.id) {
+        return fail(res, 400, "You can't turn off your own account.");
+    }
+
+    // Save the change
+    const result = await collection('users').updateOne(
+      { _id: new ObjectId(req.params.id) },
+        { $set: { active: active } }
+    );
+
+    if (result.matchedCount === 0) {
+        return fail(res, 404, "Staff account not found.");
+    }
+
+    res.json({ message: "Staff account updated." });
+    });
+
+
     router.get('/api/reports/sales',requireStaff,async (req,res) => {
         const now = new Date(), today = dayKey(now);
         const start = new Date(now.getTime()-36*3600000), end = new Date(now.getTime()+36*3600000);

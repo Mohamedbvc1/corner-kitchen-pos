@@ -147,7 +147,14 @@ async function checkCredentials(req, res, next) {
             return;
         }
 
-        // 5. All good: hand the user to the manager
+        // 5. Is this account switched off?
+        if (user.active === false) {
+        res.status(403);
+        res.json({ message: "This account is switched off" });
+        return;
+        }
+
+        // 6. All good: hand the user to the manager
         req.user = user;
         next();
     }

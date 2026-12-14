@@ -202,6 +202,11 @@
             [hidden] {
                 display: none!important;
             }
+            .panel label { display: block; font-weight: bold; font-size: 14px; margin: 10px 0 4px; }
+            .panel input, .panel select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+            
+            button.off { background: #f8d7da; color: #b00020; }
+
             @media(max-width:650px) {
                 .sidebar {
                     position: static;
@@ -246,6 +251,7 @@
             }
         </style>
         <script src="/manager-assets/manager.js" defer></script>
+        <script src="/manager-assets/staff-form.js" defer></script>
     </head>
     <body data-page="staff">
         <aside class="sidebar">
@@ -274,19 +280,53 @@
                 </div>
             </header>
             <p id="message" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody id="staffRows"></tbody>
-                </table>
-            </div>
-            <p class="muted small">Staff accounts are set up separately. This page does not create or change accounts.</p>
+           
+            <!-- Replace everything from <div class="table-wrap"> down to the line
+     "Staff accounts are set up separately..." with this: -->
+<div class="split">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="staffRows"></tbody>
+        </table>
+    </div>
+
+    <form class="panel" id="addStaffForm">
+        <h2>Add staff</h2>
+
+        <label for="staffName">Name</label>
+        <input id="staffName" required>
+
+        <label for="staffUsername">Username</label>
+        <input id="staffUsername" required>
+
+        <label for="staffEmail">Email</label>
+        <input id="staffEmail" type="email" required>
+
+        <label for="staffPassword">Password</label>
+        <input id="staffPassword" type="password" required>
+
+        <label for="staffRole">Role</label>
+        <select id="staffRole">
+            <option value="staff">Staff</option>
+            <option value="manager">Manager</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit" class="primary wide">Save staff</button>
+    </form>
+    </div>
+    <p class="muted small">Only an admin or manager can add staff.</p>
+
+   
+
         </main>
     </body>
 </html>
