@@ -1,65 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
 
     <!-- Makes the page fit a phone screen -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Corner Kitchen - Menu</title>
 
     <!-- The look for all customer pages -->
-    <link rel="stylesheet" href="css/customer.css">
-    <link rel="stylesheet" href="css/menu.css">
-    
-</head>
-<body>
-
+    <link rel="stylesheet" href="css/customer.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+  </head>
+  <body>
     <!-- ===== PART 1: HEADER ===== -->
     <header class="top-bar">
+      <!-- Left side: logo and restaurant name -->
+      <div class="brand">
+        <div class="logo">🍔</div>
+        <span class="brand-name">Corner Kitchen</span>
+      </div>
 
-        <!-- Left side: logo and restaurant name -->
-        <div class="brand">
-            <div class="logo">🍔</div>
-            <span class="brand-name">Corner Kitchen</span>
-        </div>
-
-        <!-- Right side: My order button and person icon -->
-        <div class="top-buttons">
-            <button id="myOrderButton" class="order-button">My order</button>
-            <a href="/" class="person-button" title="Sign out">👤</a>
-        </div>
-
+      <!-- Right side: My order button and person icon -->
+      <div class="top-buttons">
+        <button id="myOrderButton" class="order-button">My order</button>
+        <a href="/" class="person-button" title="Sign out">👤</a>
+      </div>
     </header>
 
     <!-- ===== PART 2: CATEGORY BUTTONS ===== -->
     <!-- The buttons are made by menu.js from the menu items -->
     <div id="categoryBar" class="category-bar"></div>
 
-
-
-
     <!-- ===== MENU ITEMS (we will turn these into cards in part 3) ===== -->
     <main>
-        <!-- ===== PART 3: ITEM CARDS ===== -->
-        <div id="menuList" class="menu-grid">Loading...</div>    </main>
+      <!-- ===== PART 3: ITEM CARDS ===== -->
+      <div id="menuList" class="menu-grid">Loading...</div>
+    </main>
 
     <!-- ===== PART 4: CART BAR (hidden until something is added) ===== -->
     <button id="cartBar" class="cart-bar">
-        <span>🛒 View cart · <span id="cartCount"></span></span>
-        <span id="cartTotal"></span>
+      <span>🛒 View cart · <span id="cartCount"></span></span>
+      <span id="cartTotal"></span>
     </button>
 
-    
     <script src="js/myOrder.js"></script>
-
 
     <!-- The cart code (shared by customer pages) -->
     <script src="js/cartStore.js"></script>
 
     <!-- The code for this page -->
     <script src="js/menu.js"></script>
-
-   
-</body>
+  </body>
 </html>

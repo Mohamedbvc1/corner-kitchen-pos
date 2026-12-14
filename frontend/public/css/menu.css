@@ -1,41 +1,40 @@
 /* ===== Category buttons ===== */
 /* Four buttons per row; more go onto the next row */
 .category-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);   /* 4 equal columns */
-    gap: 8px;
-    padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 8px;
+  padding: 12px 16px;
 }
 
 /* One button */
 .category-button {
-    background-color: #ffffff;
-    color: #222222;
-    border: 1px solid #dddddd;
-    border-radius: 20px;
-    padding: 6px 4px;
-    font-size: 13px;
-    cursor: pointer;
+  background-color: #ffffff;
+  color: #222222;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  padding: 6px 4px;
+  font-size: 13px;
+  cursor: pointer;
 
-    /* A long name like "Cold drinks" can go onto two lines */
-    white-space: normal;
+  /* A long name like "Cold drinks" can go onto two lines */
+  white-space: normal;
 }
 
 /* The button that is picked now */
 .category-button.selected {
-    background-color: #222222;
-    color: #ffffff;
-    border-color: #222222;
+  background-color: #222222;
+  color: #ffffff;
+  border-color: #222222;
 }
 
 /* ===== Item cards ===== */
 /* Two cards per row */
 .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
-
 
 /* One card */
 .item-card {
@@ -46,14 +45,17 @@
   flex-direction: column;
   gap: 6px;
   position: relative; /* so the Sold out tag can sit on top */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10); /* soft shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* soft shadow */
 }
-
 
 /* The coloured picture tile */
 .item-picture {
   height: 70px;
-    background: linear-gradient(135deg, #ffd9bd, #fff2c7); /* light peach to cream */
+  background: linear-gradient(
+    135deg,
+    #ffd9bd,
+    #fff2c7
+  ); /* light peach to cream */
   border-radius: 8px;
   display: flex;
   justify-content: center;
@@ -64,17 +66,15 @@
 
 /* A real photo fills the tile */
 .item-picture img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
 
 /* Name on the left, price on the right */
 
-
 .item-name {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 /* Price on the left, Add on the right */
@@ -106,106 +106,106 @@
 }
 /* Orange Add button */
 .add-button {
-    background-color: #f26b1d;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 5px 14px;
-    font-weight: bold;
-    cursor: pointer;
+  background-color: #f26b1d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 /* ===== Sold out ===== */
 .item-card.sold-out {
-    opacity: 0.5;
+  opacity: 0.5;
 }
 
 .item-card.sold-out .add-button {
-    background-color: #cccccc;
-    cursor: not-allowed;
+  background-color: #cccccc;
+  cursor: not-allowed;
 }
 
 .sold-out-tag {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background-color: #ffffff;
-    border: 1px solid #dddddd;
-    border-radius: 10px;
-    padding: 2px 8px;
-    font-size: 11px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 11px;
 }
 
 /* ===== Cart bar ===== */
 .cart-bar {
-    display: none;                    /* hidden until something is added */
-    position: fixed;                  /* stays at the bottom of the screen */
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);      /* centre it */
-    width: calc(100% - 32px);
-    max-width: 388px;
+  display: none; /* hidden until something is added */
+  position: fixed; /* stays at the bottom of the screen */
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%); /* centre it */
+  width: calc(100% - 32px);
+  max-width: 388px;
 
-    justify-content: space-between;
-    align-items: center;
-    background-color: #222222;
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 15px;
-    cursor: pointer;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #222222;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 #cartTotal {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 /* Room at the bottom so the bar doesn't cover the last cards */
 main {
-    padding-bottom: 90px;
+  padding-bottom: 90px;
 }
 
 .qty-button {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid #ccc;
-    background: white;
-    font-size: 18px;
-    cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  background: white;
+  font-size: 18px;
+  cursor: pointer;
 }
 
 .qty-number {
-    min-width: 24px;
-    text-align: center;
-    font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+  font-weight: bold;
 }
 
 /* Minus, number, plus and Add in one row */
 .item-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-    margin-top: auto;        /* push to the bottom of the card */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto; /* push to the bottom of the card */
 }
 
 /* Round minus and plus buttons */
 .qty-button {
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border-radius: 50%;
-    border: 1px solid #cccccc;
-    background-color: #ffffff;
-    font-size: 15px;
-    cursor: pointer;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 /* The number between minus and plus */
 .qty-number {
-    min-width: 18px;
-    text-align: center;
-    font-weight: bold;
+  min-width: 18px;
+  text-align: center;
+  font-weight: bold;
 }

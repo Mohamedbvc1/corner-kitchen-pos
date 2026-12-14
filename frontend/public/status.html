@@ -1,102 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Corner Kitchen - Order status</title>
-    <link rel="stylesheet" href="css/customer.css">
-    <link rel="stylesheet" href="css/cart.css">
-    <link rel="stylesheet" href="css/status.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="css/customer.css" />
+    <link rel="stylesheet" href="css/cart.css" />
+    <link rel="stylesheet" href="css/status.css" />
+  </head>
+  <body>
     <!-- Header (same as the menu page) -->
     <header class="top-bar">
-        <div class="brand">
-            <div class="logo">🍔</div>
-            <span class="brand-name">Corner Kitchen</span>
-        </div>
-        <div class="top-buttons">
-            <button id="myOrderButton" class="order-button">My order</button>
-            <a href="/" class="person-button" title="Sign out">👤</a>
-        </div>
+      <div class="brand">
+        <div class="logo">🍔</div>
+        <span class="brand-name">Corner Kitchen</span>
+      </div>
+      <div class="top-buttons">
+        <button id="myOrderButton" class="order-button">My order</button>
+        <a href="/" class="person-button" title="Sign out">👤</a>
+      </div>
     </header>
 
     <main>
-        <a href="menu.html" class="back-link">← Back to menu</a>
+      <a href="menu.html" class="back-link">← Back to menu</a>
 
-        <!-- Error message (hidden until needed) -->
-        <div id="errorMessage" class="error-message"></div>
+      <!-- Error message (hidden until needed) -->
+      <div id="errorMessage" class="error-message"></div>
 
-        <div id="orderBox">
+      <div id="orderBox">
+        <!-- Order number and status -->
+        <div class="order-label">Order</div>
+        <div id="orderTitle" class="order-number"></div>
 
-            <!-- Order number and status -->
-            <div class="order-label">Order</div>
-            <div id="orderTitle" class="order-number"></div>
-
-            <div class="pill-row">
-                <span id="statusPill" class="status-pill"></span>
-            </div>
-
-            <p id="infoLine" class="info-line"></p>
-
-           
-            <!-- Steps: Placed, Preparing, Ready, Picked up -->
-            <div id="steps" class="steps">
-                <div id="step0" class="step">
-                    <span class="dot"></span>
-                    <span class="step-name">Placed</span>
-                </div>
-                <div id="step1" class="step">
-                    <span class="dot"></span>
-                    <span class="step-name">Preparing</span>
-                </div>
-                <div id="step2" class="step">
-                    <span class="dot"></span>
-                    <span class="step-name">Ready</span>
-                </div>
-                <div id="step3" class="step">
-                    <span class="dot"></span>
-                    <span class="step-name">Picked up</span>
-                </div>
-            </div>
-
-            <!-- Items box (lines made by status.js) -->
-            <div class="items-box">
-                <div id="orderType" class="order-type-line"></div>
-                <div id="orderLines"></div>
-
-                <div class="item-row first-total">
-                    <span>Subtotal</span>
-                    <span id="subtotal"></span>
-                </div>
-                <div class="item-row">
-                    <span>GST (5%)</span>
-                    <span id="gst"></span>
-                </div>
-                <div class="item-row total-line">
-                    <span>Total</span>
-                    <span id="total"></span>
-                </div>
-            </div>
-
-            <div id="emailNote" class="email-note">
-                We'll email you as soon as your order is ready for pickup.
-            </div>
-
-            <p id="cancelNote" class="cancel-note">
-                Need to change or cancel? Call us before we start your order.
-            </p>
+        <div class="pill-row">
+          <span id="statusPill" class="status-pill"></span>
         </div>
-    
-         <!-- Button to check the latest status -->
-            <button id="refreshBtn" class="refresh-btn">Refresh status</button>
 
-    
+        <p id="infoLine" class="info-line"></p>
+
+        <!-- Steps: Placed, Preparing, Ready, Picked up -->
+        <div id="steps" class="steps">
+          <div id="step0" class="step">
+            <span class="dot"></span>
+            <span class="step-name">Placed</span>
+          </div>
+          <div id="step1" class="step">
+            <span class="dot"></span>
+            <span class="step-name">Preparing</span>
+          </div>
+          <div id="step2" class="step">
+            <span class="dot"></span>
+            <span class="step-name">Ready</span>
+          </div>
+          <div id="step3" class="step">
+            <span class="dot"></span>
+            <span class="step-name">Picked up</span>
+          </div>
+        </div>
+
+        <!-- Items box (lines made by status.js) -->
+        <div class="items-box">
+          <div id="orderType" class="order-type-line"></div>
+          <div id="orderLines"></div>
+
+          <div class="item-row first-total">
+            <span>Subtotal</span>
+            <span id="subtotal"></span>
+          </div>
+          <div class="item-row">
+            <span>GST (5%)</span>
+            <span id="gst"></span>
+          </div>
+          <div class="item-row total-line">
+            <span>Total</span>
+            <span id="total"></span>
+          </div>
+        </div>
+
+        <div id="emailNote" class="email-note">
+          We'll email you as soon as your order is ready for pickup.
+        </div>
+
+        <p id="cancelNote" class="cancel-note">
+          Need to change or cancel? Call us before we start your order.
+        </p>
+      </div>
+
+      <!-- Button to check the latest status -->
+      <button id="refreshBtn" class="refresh-btn">Refresh status</button>
     </main>
-
 
     <script src="js/myOrder.js"></script>
     <script src="js/status.js"></script>
-</body>
+  </body>
 </html>

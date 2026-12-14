@@ -23,11 +23,11 @@ passwordBox.insertAdjacentElement("afterend", showLabel);
 
 // When the tick box changes, show or hide the password
 showTick.addEventListener("change", function () {
-    if (showTick.checked === true) {
-        passwordBox.type = "text";
-    } else {
-        passwordBox.type = "password";
-    }
+  if (showTick.checked === true) {
+    passwordBox.type = "text";
+  } else {
+    passwordBox.type = "password";
+  }
 });
 
 // ---------- Show login errors on the page ----------
@@ -43,43 +43,43 @@ loginForm.insertBefore(errorLine, loginForm.querySelector("button"));
 
 // When the form is sent, send it ourselves so we stay on the page
 loginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    // Clear any old error
-    errorLine.textContent = "";
+  // Clear any old error
+  errorLine.textContent = "";
 
-    // Take what was typed in the form
-    const formValues = new URLSearchParams(new FormData(loginForm));
+  // Take what was typed in the form
+  const formValues = new URLSearchParams(new FormData(loginForm));
 
-    try {
-        const response = await fetch("/login", {
-            method: "POST",
-            body: formValues
-        });
+  try {
+    const response = await fetch("/login", {
+      method: "POST",
+      body: formValues,
+    });
 
-        // The server sent us to another page: the login worked
-        if (response.redirected === true) {
-            window.location.href = response.url;
-            return;
-        }
-
-        // The login worked but the server didn't say where to go
-        if (response.ok === true) {
-            window.location.href = "/menu.html";
-            return;
-        }
-
-        // Something went wrong: show the server's message in red
-        const text = await response.text();
-        let message = text;
-
-        if (text.startsWith("{")) {
-            message = JSON.parse(text).message;
-        }
-
-        errorLine.textContent = message;
-    } catch (error) {
-        console.log(error);
-        errorLine.textContent = "Could not reach the restaurant. Please try again.";
+    // The server sent us to another page: the login worked
+    if (response.redirected === true) {
+      window.location.href = response.url;
+      return;
     }
+
+    // The login worked but the server didn't say where to go
+    if (response.ok === true) {
+      window.location.href = "/menu.html";
+      return;
+    }
+
+    // Something went wrong: show the server's message in red
+    const text = await response.text();
+    let message = text;
+
+    if (text.startsWith("{")) {
+      message = JSON.parse(text).message;
+    }
+
+    errorLine.textContent = message;
+  } catch (error) {
+    console.log(error);
+    errorLine.textContent = "Could not reach the restaurant. Please try again.";
+  }
 });

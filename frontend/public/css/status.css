@@ -1,166 +1,166 @@
 /* Order number and status */
 .order-label {
-    text-align: center;
-    font-size: 13px;
-    color: #777;
-    margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 8px;
 }
 
 .order-number {
-    text-align: center;
-    font-size: 32px;
-    font-weight: bold;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
 }
 
 .pill-row {
-    text-align: center;
-    margin: 8px 0;
+  text-align: center;
+  margin: 8px 0;
 }
 
 .status-pill {
-    display: inline-block;
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: bold;
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
 }
 
 .status-pill.orange {
-    background-color: #fde3cf;
-    color: #b8520f;
+  background-color: #fde3cf;
+  color: #b8520f;
 }
 
 .status-pill.green {
-    background-color: #e3f3e7;
-    color: #2e7d4f;
+  background-color: #e3f3e7;
+  color: #2e7d4f;
 }
 
 .status-pill.grey {
-    background-color: #eee;
-    color: #666;
+  background-color: #eee;
+  color: #666;
 }
 
 .info-line {
-    text-align: center;
-    font-size: 13px;
-    color: #555;
-    margin: 4px 0 16px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin: 4px 0 16px 0;
 }
 
 /* Four round steps */
 .steps {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 
 .step {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    color: #999;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
 }
 
 .dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    margin: 0 auto 4px auto;
-    border: 2px solid #ccc;
-    border-radius: 50%;
-    line-height: 20px;
-    font-size: 12px;
-    color: white;
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto 4px auto;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  line-height: 20px;
+  font-size: 12px;
+  color: white;
 }
 
 .step.done {
-    color: #222;
+  color: #222;
 }
 
 .step.done .dot {
-    background-color: #2e7d4f;
-    border-color: #2e7d4f;
+  background-color: #2e7d4f;
+  border-color: #2e7d4f;
 }
 
 .step.current {
-    color: #f26b1d;
-    font-weight: bold;
+  color: #f26b1d;
+  font-weight: bold;
 }
 
 .step.current .dot {
-    border: 5px solid #f26b1d;
-    width: 14px;
-    height: 14px;
+  border: 5px solid #f26b1d;
+  width: 14px;
+  height: 14px;
 }
 
 /* Items box */
 .items-box {
-    border: 1px solid #e5e5e5;
-    border-radius: 10px;
-    padding: 10px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 10px 14px;
 }
 
 .order-type-line {
-    font-size: 13px;
-    font-weight: bold;
-    color: #777;
-    margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #777;
+  margin-bottom: 6px;
 }
 
 .item-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 7px 0;
-    font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 15px;
 }
 
 /* Line above Subtotal */
 .first-total {
-    border-top: 1px solid #e5e5e5;
-    margin-top: 6px;
-    padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
+  margin-top: 6px;
+  padding-top: 10px;
 }
 
 .total-line {
-    border-top: 1px solid #e5e5e5;
-    margin-top: 4px;
-    padding-top: 10px;
-    font-weight: bold;
-    font-size: 17px;
+  border-top: 1px solid #e5e5e5;
+  margin-top: 4px;
+  padding-top: 10px;
+  font-weight: bold;
+  font-size: 17px;
 }
 
 /* Notes */
 .email-note {
-    background-color: #e3f3e7;
-    color: #2e5e3e;
-    font-size: 13px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin-top: 14px;
+  background-color: #e3f3e7;
+  color: #2e5e3e;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 14px;
 }
 
 .cancel-note {
-    text-align: center;
-    font-size: 13px;
-    color: #555;
-    margin: 16px 0 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin: 16px 0 40px 0;
 }
 
 .error-message {
-    display: none;
-    color: #c0392b;
-    margin: 12px 0;
+  display: none;
+  color: #c0392b;
+  margin: 12px 0;
 }
 
 /* Orange outline button, centered, with space below */
 .refresh-btn {
-    display: block;
-    margin: 8px auto 16px auto;
-    border: 1px solid #ccc;
-    color: #555;
-    background: #f2f2f2;
-    border-radius: 20px;
-    padding: 10px 24px;
-    font-size: 16px;
-    cursor: pointer;
+  display: block;
+  margin: 8px auto 16px auto;
+  border: 1px solid #ccc;
+  color: #555;
+  background: #f2f2f2;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
 }

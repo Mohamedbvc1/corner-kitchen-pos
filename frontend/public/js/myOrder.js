@@ -2,13 +2,13 @@
 const myOrderButton = document.getElementById("myOrderButton");
 
 myOrderButton.addEventListener("click", function () {
-    const lastOrderNumber = localStorage.getItem("lastOrderNumber");
+  const lastOrderNumber = localStorage.getItem("lastOrderNumber");
 
-    // No order yet on this computer
-    if (lastOrderNumber === null) {
-        alert("You don't have an order yet.");
-        return;
-    }
+  // No order yet on this computer
+  if (lastOrderNumber === null) {
+    alert("You don't have an order yet.");
+    return;
+  }
 
-    window.location.href = "status.html?order=" + lastOrderNumber;
+  window.location.href = "status.html?order=" + lastOrderNumber;
 });

@@ -12,16 +12,25 @@ async function loadItems() {
   for (const item of items) {
     const row = document.createElement("tr");
 
-        row.innerHTML =
-      "<td>" + getIcon(item.category) + " " + item.name + "</td>" + "</td>" +
-      "<td>" + item.category + "</td>" +
-      "<td>$" + Number(item.price).toFixed(2) + "</td>";
+    row.innerHTML =
+      "<td>" +
+      getIcon(item.category) +
+      " " +
+      item.name +
+      "</td>" +
+      "</td>" +
+      "<td>" +
+      item.category +
+      "</td>" +
+      "<td>$" +
+      Number(item.price).toFixed(2) +
+      "</td>";
 
     // Show on menu button
     const cell = document.createElement("td");
     const button = document.createElement("button");
 
-              const label = document.createElement("span");
+    const label = document.createElement("span");
     label.className = "switch-label";
 
     if (item.onMenu) {
@@ -32,17 +41,15 @@ async function loadItems() {
       label.textContent = "Hidden";
     }
 
-
     button.addEventListener("click", function () {
       toggleItem(item);
     });
 
     cell.appendChild(button);
-      cell.appendChild(label);
+    cell.appendChild(label);
     row.appendChild(cell);
 
-
-        // Edit button
+    // Edit button
     const editCell = document.createElement("td");
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
@@ -65,11 +72,11 @@ async function toggleItem(item) {
   await fetch("/api/menu/" + item._id, {
     method: "PUT",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      onMenu: newValue
-    })
+      onMenu: newValue,
+    }),
   });
 
   // Reload the table so it shows the change
@@ -88,14 +95,14 @@ async function addItem() {
   const response = await fetch("/api/menu", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name: name,
       category: category,
       price: price,
-      countStock: countStock
-    })
+      countStock: countStock,
+    }),
   });
 
   const data = await response.json();
@@ -132,13 +139,13 @@ async function editItem(item) {
   await fetch("/api/menu/" + item._id, {
     method: "PUT",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       name: name,
       category: category,
-      price: price
-    })
+      price: price,
+    }),
   });
 
   loadItems();
