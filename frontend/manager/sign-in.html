@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Corner Kitchen - Staff sign in</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                padding: 16px;
+                display: grid;
+                place-items: center;
+                background: #f4f4f4;
+                color: #222;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .login-panel {
+                width: min(100%, 350px);
+                padding: 2rem;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0,0,0,.15);
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .logo {
+                background: #f26b1d;
+                border-radius: 8px;
+                padding: 4px 6px;
+            }
+            h1 {
+                text-align: center;
+                margin: 24px 0 12px;
+            }
+            .muted {
+                color: #555;
+            }
+            label {
+                display: block;
+                margin: 1rem 0 .3rem;
+            }
+            input, button {
+                width: 100%;
+                padding: .75rem;
+                font: inherit;
+                border-radius: 4px;
+            }
+            input {
+                border: 1px solid #ccc;
+            }
+            button {
+                border: 0;
+                background: #2d89ef;
+                color: white;
+                cursor: pointer;
+                margin-top: 1rem;
+            }
+            button:hover {
+                background: #1b6fd6;
+            }
+            button:disabled {
+                opacity: .6;
+                cursor: wait;
+            }
+            #message:empty {
+                display: none;
+            }
+            #message.error {
+                color: #c0392b;
+            }
+        </style>
+        <script src="/manager-assets/manager.js" defer></script>
+    </head>
+    <body data-page="login" class="login-body">
+        <main class="panel login-panel">
+            <div class="brand">
+                <span class="logo">🍔</span>
+                <strong>Corner Kitchen</strong>
+            </div>
+            <h1>Staff sign in</h1>
+            <p class="muted">Sign in to open the manager pages.</p>
+            <form id="managerLogin">
+                <label for="username">Username or email</label>
+                <input id="username" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+                <button class="primary wide" type="submit">Sign in</button>
+            </form>
+            <p id="message" role="status" aria-live="polite"></p>
+        </main>
+    </body>
+</html>

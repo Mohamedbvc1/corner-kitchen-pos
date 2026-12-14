@@ -15,7 +15,8 @@ import "dotenv/config";
 import nodemailer from "nodemailer";
 import express from "express";
 import path from "path";
-import { connectToDatabase } from "./db.js";
+import { connectToDatabase, getDb } from "./db.js";
+import { createManagerRouter } from "./routes/managerRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -51,6 +52,9 @@ app.use(express.json());
 
 
 app.use(express.urlencoded({ extended: true }));
+const managerPages = path.join(import.meta.dirname, "../frontend/manager");
+app.use("/manager-assets", express.static(path.join(managerPages, "assets")));
+app.use(createManagerRouter(getDb, managerPages));
 app.use(menuRoutes);
 app.use(orderRoutes);  
 app.use(authRoutes);  //Plugs it in

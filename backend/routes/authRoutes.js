@@ -1,4 +1,5 @@
 import express from "express";
+import { isTrustedStaff, startLoginSession } from "./managerRoutes.js";
 import crypto from "crypto";
 import { getDb } from "../db.js";
 
@@ -20,11 +21,24 @@ router.post("/register", async function (req, res) {
     const email = req.body.email;
     const password = req.body.password;
     const confirmPassword = req.body.confirmPassword;
-    const role = req.body.role;
+    const role = "client";
 
     // 2. If the two passwords are not the same, stop here
     if (password !== confirmPassword) {
         res.send("Passwords do not match");
+        return;
+    }
+
+    // 2b. The password must be strong:
+    // at least 8 characters, one capital, one number, one special character
+    const longEnough = password.length >= 8;
+    const hasCapital = /[A-Z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+
+    if (longEnough === false || hasCapital === false || hasNumber === false || hasSpecial === false) {
+        res.status(400);
+        res.send("Password must be at least 8 characters, with one capital letter, one number and one special character");
         return;
     }
 
@@ -58,7 +72,8 @@ router.post("/register", async function (req, res) {
         await usersCollection.insertOne(newUser);
 
         // 8. Reply to the browser
-        res.json({ message: "User Created" });
+        //res.json({ message: "User Created" });
+        res.redirect("/menu.html");
     }
     catch (error) {
         console.log("Register failed:", error);
@@ -86,6 +101,11 @@ router.post("/login", checkCredentials, function (req, res) {
     const role = req.user.role;
 
     console.log("Role is:", role);
+
+    startLoginSession(req, res, req.user);
+    if (isTrustedStaff(req.user)) {
+        return res.redirect("/staff-orders.html");
+    }
 
     // Admins go to the admin door
     if (role === "admin") {
@@ -141,7 +161,14 @@ async function checkCredentials(req, res, next) {
             return;
         }
 
-        // 5. All good: hand the user to the manager
+        // 5. Is this account switched off?
+        if (user.active === false) {
+        res.status(403);
+        res.json({ message: "This account is switched off" });
+        return;
+        }
+
+        // 6. All good: hand the user to the manager
         req.user = user;
         next();
     }

@@ -109,3 +109,7 @@ function changeQuantity(itemId, change) {
 
     saveCart(newCart);
 }
+// Empty the whole cart
+function clearCart() {
+  localStorage.removeItem("cart");
+}

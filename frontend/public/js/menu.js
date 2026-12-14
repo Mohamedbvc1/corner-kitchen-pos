@@ -134,35 +134,84 @@ function makeItemCard(item) {
         card.appendChild(tag);
     }
 
-    // The name
+       // The top row: name on the left, price on the right
+    const top = document.createElement("div");
+    top.className = "item-top";
+
     const name = document.createElement("div");
     name.className = "item-name";
     name.textContent = item.name;
-    card.appendChild(name);
-
-    // The bottom row: price and Add
-    const bottom = document.createElement("div");
-    bottom.className = "item-bottom";
+    top.appendChild(name);
 
     const price = document.createElement("span");
     price.className = "item-price";
     price.textContent = "$" + Number(item.price).toFixed(2);   // always 2 decimals
-    bottom.appendChild(price);
+    top.appendChild(price);
+
+    card.appendChild(top);
+
+    // The bottom row: minus, number, plus and Add
+    const bottom = document.createElement("div");
+    bottom.className = "item-bottom";
+    
+
+        // The quantity picker: minus, number, plus
+    let quantity = 1;
+
+    const minusButton = document.createElement("button");
+    minusButton.className = "qty-button";
+    minusButton.textContent = "−";
+
+    const quantityText = document.createElement("span");
+    quantityText.className = "qty-number";
+    quantityText.textContent = quantity;
+
+    const plusButton = document.createElement("button");
+    plusButton.className = "qty-button";
+    plusButton.textContent = "+";
 
     const addButton = document.createElement("button");
     addButton.className = "add-button";
     addButton.textContent = "Add";
 
     if (item.soldOut === true) {
-        // Sold out: the button does nothing
+        // Sold out: none of the buttons work
+        minusButton.disabled = true;
+        plusButton.disabled = true;
         addButton.disabled = true;
     } else {
+        // Minus: take one off, but never below 1
+        minusButton.addEventListener("click", function () {
+            if (quantity > 1) {
+                quantity = quantity - 1;
+                quantityText.textContent = quantity;
+            }
+        });
+
+        // Plus: add one, but never above 20 (the server's limit)
+        plusButton.addEventListener("click", function () {
+            if (quantity < 20) {
+                quantity = quantity + 1;
+                quantityText.textContent = quantity;
+            }
+        });
+
+        // Add: put that many in the cart, then go back to 1
         addButton.addEventListener("click", function () {
-            addToCart(item);
+            for (let i = 0; i < quantity; i++) {
+                addItemToCart(item);
+            }
+            updateCartBar();
+            quantity = 1;
+            quantityText.textContent = quantity;
         });
     }
 
+    bottom.appendChild(minusButton);
+    bottom.appendChild(quantityText);
+    bottom.appendChild(plusButton);
     bottom.appendChild(addButton);
+    
     card.appendChild(bottom);
 
     return card;

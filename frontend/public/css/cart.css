@@ -96,3 +96,15 @@
     min-width: 20px;
     text-align: center;
 }
+
+/* Clear cart: a plain button under Checkout */
+.clear-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  background-color: #ffffff;
+  color: #444444;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  cursor: pointer;
+}
