@@ -408,6 +408,34 @@ export function createManagerRouter(getDb, pages) {
     },
   );
 
+    // Reset orders: copy them to a backup, then clear them (admin or manager only)
+  router.post(
+    "/api/manager/orders/reset",
+    requireStaff,
+    async function (req, res) {
+      // Only an admin or manager can do this
+      if (
+        req.managerUser.role !== "admin" &&
+        req.managerUser.role !== "manager"
+      ) {
+        return fail(res, 403, "Only an admin or manager can reset orders.");
+      }
+
+      // Read every order
+      const allOrders = await collection("orders").find().toArray();
+
+      // Copy them into the backup collection, for statistics later
+      if (allOrders.length > 0) {
+        await collection("ordersBackup").insertMany(allOrders);
+      }
+
+      // Clear the live orders
+      await collection("orders").deleteMany({});
+
+      res.json({ message: "Cleared " + allOrders.length + " orders." });
+    },
+  );
+  
   router.get("/api/reports/sales", requireStaff, async (req, res) => {
     const now = new Date(),
       today = dayKey(now);
