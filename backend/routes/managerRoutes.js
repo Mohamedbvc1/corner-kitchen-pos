@@ -432,6 +432,12 @@ export function createManagerRouter(getDb, pages) {
       // Clear the live orders
       await collection("orders").deleteMany({});
 
+      // Start the numbering again, so the next order is 1001
+      await collection("counters").updateOne(
+        { _id: "orderNumber" },
+        { $set: { value: 1000 } },
+      );
+
       res.json({ message: "Cleared " + allOrders.length + " orders." });
     },
   );
